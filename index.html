@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Insight — AI Reading OS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#090a0c;
+    --surface:#101216;
+    --surface-2:#0e1014;
+    --border:#22262d;
+    --border-hover:#30353e;
+
+    --text:#f4f5f7;
+    --secondary:#a2a7b0;
+    --muted:#6f7580;
+
+    --accent:#8b5cf6;
+    --accent-light:#a78bfa;
+    --accent-soft:rgba(139,92,246,.12);
+
+    --green:#4ade80;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:750px;
+    height:550px;
+    top:-280px;
+    left:50%;
+    transform:translateX(-50%);
+    background:radial-gradient(
+        ellipse,
+        rgba(139,92,246,.11),
+        transparent 65%
+    );
+    pointer-events:none;
+}
+
+/* NAV */
+
+.nav{
+    height:68px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 32px;
+
+    position:sticky;
+    top:0;
+    z-index:20;
+
+    background:rgba(9,10,12,.84);
+    backdrop-filter:blur(18px);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:-.3px;
+}
+
+.brand-mark{
+    width:28px;
+    height:28px;
+    border-radius:8px;
+
+    display:grid;
+    place-items:center;
+
+    background:var(--accent);
+    color:white;
+
+    font-size:13px;
+    font-weight:700;
+
+    box-shadow:0 0 20px rgba(139,92,246,.25);
+}
+
+.brand-sub{
+    color:#656b75;
+    font-weight:500;
+    margin-left:2px;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+}
+
+.online{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    color:#7f8792;
+    font-size:11px;
+}
+
+.online-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:0 0 8px rgba(74,222,128,.6);
+}
+
+/* PAGE */
+
+.page{
+    width:min(1120px,calc(100% - 40px));
+    margin:auto;
+}
+
+/* HERO */
+
+.hero{
+    padding:78px 0 46px;
+    text-align:center;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+
+    padding:7px 11px;
+
+    border:1px solid #272b33;
+    border-radius:7px;
+
+    color:#9c8bdc;
+    background:rgba(139,92,246,.06);
+
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.7px;
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(40px,6vw,64px);
+    line-height:1.02;
+    letter-spacing:-3px;
+    font-weight:700;
+}
+
+.hero h1 span{
+    color:var(--accent-light);
+}
+
+.hero p{
+    max-width:590px;
+    margin:18px auto 0;
+
+    color:var(--secondary);
+
+    font-size:15px;
+    line-height:1.7;
+}
+
+/* WORKSPACE */
+
+.workspace{
+    width:min(900px,100%);
+    margin:auto;
+
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    background:var(--surface);
+
+    overflow:hidden;
+
+    box-shadow:0 25px 70px rgba(0,0,0,.28);
+}
+
+/* TOOLBAR */
+
+.toolbar{
+    min-height:50px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 16px;
+
+    border-bottom:1px solid var(--border);
+
+    background:var(--surface-2);
+}
+
+.toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.window-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#383d46;
+}
+
+.tool-title{
+    margin-left:6px;
+    color:#8c929c;
+    font-size:11px;
+}
+
+/* MODE SWITCHER */
+
+.modes{
+    display:flex;
+    align-items:center;
+    gap:4px;
+
+    padding:4px;
+
+    border-bottom:1px solid var(--border);
+    background:#0c0e12;
+}
+
+.mode{
+    flex:1;
+
+    border:1px solid transparent;
+    border-radius:7px;
+
+    padding:9px 10px;
+
+    background:transparent;
+    color:#686f79;
+
+    font-family:inherit;
+    font-size:10px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.mode:hover{
+    color:#aeb3bb;
+    background:#12151a;
+}
+
+.mode.active{
+    color:#ddd7ff;
+
+    background:var(--accent-soft);
+    border-color:rgba(139,92,246,.25);
+
+    box-shadow:0 0 18px rgba(139,92,246,.06);
+}
+
+/* EDITOR */
+
+.editor{
+    padding:22px;
+}
+
+textarea{
+    width:100%;
+    min-height:270px;
+
+    resize:vertical;
+
+    border:0;
+    outline:0;
+
+    background:transparent;
+
+    color:#e7e9ed;
+
+    font-family:inherit;
+    font-size:14px;
+    line-height:1.8;
+
+    caret-color:var(--accent-light);
+}
+
+textarea::placeholder{
+    color:#555b65;
+}
+
+/* EDITOR FOOTER */
+
+.editor-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding-top:16px;
+
+    border-top:1px solid #1c2026;
+}
+
+.counter{
+    color:#5f6671;
+    font-size:11px;
+}
+
+.action{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    border:0;
+    border-radius:8px;
+
+    padding:10px 15px;
+
+    background:#f2f2f3;
+    color:#101114;
+
+    font-family:inherit;
+    font-size:12px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.action:hover{
+    background:white;
+    transform:translateY(-1px);
+}
+
+.action:disabled{
+    opacity:.55;
+    cursor:wait;
+    transform:none;
+}
+
+.arrow{
+    font-size:13px;
+}
+
+/* LOADING */
+
+.loading{
+    display:none;
+
+    padding:35px;
+
+    text-align:center;
+
+    border-top:1px solid var(--border);
+
+    color:#858b95;
+    font-size:12px;
+}
+
+.loader{
+    width:20px;
+    height:20px;
+
+    border:2px solid #292d35;
+    border-top-color:var(--accent-light);
+
+    border-radius:50%;
+
+    animation:spin .7s linear infinite;
+
+    margin:0 auto 12px;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+/* ERROR */
+
+.error{
+    display:none;
+
+    width:min(900px,100%);
+    margin:14px auto 0;
+
+    padding:13px 15px;
+
+    border:1px solid #45262d;
+    border-radius:8px;
+
+    background:#1b1013;
+
+    color:#e88391;
+
+    font-size:11px;
+    line-height:1.5;
+}
+
+/* RESULTS */
+
+.results{
+    display:none;
+
+    width:min(900px,100%);
+
+    margin:34px auto 100px;
+
+    animation:fadeUp .4s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.result-top{
+    margin-bottom:18px;
+}
+
+.result-label{
+    color:#8173b7;
+
+    font-size:10px;
+    font-weight:600;
+
+    text-transform:uppercase;
+    letter-spacing:1px;
+
+    margin-bottom:8px;
+}
+
+.result-title{
+    font-size:27px;
+    line-height:1.25;
+    letter-spacing:-1px;
+}
+
+/* GENERIC CARD */
+
+.card{
+    border:1px solid var(--border);
+    border-radius:12px;
+
+    background:var(--surface);
+
+    padding:22px;
+}
+
+.card + .card{
+    margin-top:12px;
+}
+
+.card-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    color:#d3d6dc;
+
+    font-size:12px;
+    font-weight:600;
+
+    margin-bottom:16px;
+}
+
+.card-icon{
+    width:24px;
+    height:24px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:6px;
+
+    background:#191c23;
+
+    color:var(--accent-light);
+
+    font-size:11px;
+}
+
+/* SUMMARY */
+
+.summary-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+
+    background:var(--surface);
+
+    padding:25px;
+
+    margin-bottom:12px;
+}
+
+.section-label{
+    color:#777e89;
+
+    font-size:10px;
+    font-weight:600;
+
+    text-transform:uppercase;
+    letter-spacing:.9px;
+
+    margin-bottom:12px;
+}
+
+.summary-text{
+    color:#b9bec7;
+
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* GRID */
+
+.result-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+/* LIST */
+
+.list{
+    list-style:none;
+}
+
+.list li{
+    color:#9ea5af;
+
+    font-size:13px;
+    line-height:1.65;
+
+    padding:9px 0;
+
+    border-bottom:1px solid #1b1f25;
+}
+
+.list li:first-child{
+    padding-top:0;
+}
+
+.list li:last-child{
+    border-bottom:0;
+    padding-bottom:0;
+}
+
+/* CONCEPTS */
+
+.concepts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.concept{
+    padding:7px 9px;
+
+    border-radius:6px;
+
+    background:#171a20;
+    border:1px solid #242932;
+
+    color:#9da4ae;
+
+    font-size:11px;
+}
+
+/* FACTS */
+
+.facts-card{
+    margin-top:12px;
+}
+
+.fact{
+    padding:13px 0;
+    border-bottom:1px solid #1b1f25;
+}
+
+.fact:last-child{
+    border-bottom:0;
+}
+
+.fact-value{
+    color:#d5d9df;
+    font-size:13px;
+    font-weight:500;
+    margin-bottom:4px;
+}
+
+.fact-context{
+    color:#6f7782;
+    font-size:11px;
+    line-height:1.5;
+}
+
+/* MAIN INSIGHT */
+
+.insight-card{
+    margin-top:12px;
+
+    border-color:#30294a;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,.08),
+            rgba(139,92,246,.025)
+        );
+}
+
+.insight-text{
+    color:#c7cbd3;
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* EXPLAIN */
+
+.explain-card{
+    border-color:#30294a;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,.075),
+            rgba(139,92,246,.018)
+        );
+}
+
+.explain-text{
+    color:#c7cbd3;
+
+    font-size:15px;
+    line-height:1.85;
+}
+
+.simple-card{
+    margin-top:12px;
+}
+
+.simple-text{
+    color:#b9bec7;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* ANSWER */
+
+.answer-card{
+    border-color:#30294a;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,.075),
+            rgba(139,92,246,.018)
+        );
+}
+
+.answer-text{
+    color:#c7cbd3;
+    font-size:15px;
+    line-height:1.85;
+}
+
+/* UNSUPPORTED */
+
+.unsupported{
+    text-align:center;
+
+    padding:52px 30px;
+
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(139,92,246,.08),
+            transparent 55%
+        ),
+        var(--surface);
+}
+
+.unsupported-icon{
+    width:46px;
+    height:46px;
+
+    margin:0 auto 18px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+
+    background:var(--accent-soft);
+    border:1px solid rgba(139,92,246,.2);
+
+    color:var(--accent-light);
+
+    font-size:18px;
+}
+
+.unsupported h2{
+    font-size:22px;
+    letter-spacing:-.6px;
+
+    margin-bottom:10px;
+}
+
+.unsupported p{
+    max-width:520px;
+
+    margin:auto;
+
+    color:#858c96;
+
+    font-size:13px;
+    line-height:1.7;
+}
+
+.try-list{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+
+    margin-top:22px;
+}
+
+.try{
+    padding:8px 11px;
+
+    border:1px solid #292d35;
+    border-radius:7px;
+
+    background:#12151a;
+
+    color:#8e95a0;
+
+    font-size:11px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:0 0 35px;
+    color:#4f5660;
+    font-size:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .nav{
+        padding:0 18px;
+    }
+
+    .nav-right{
+        display:none;
+    }
+
+    .page{
+        width:calc(100% - 24px);
+    }
+
+    .hero{
+        padding:60px 0 35px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .workspace{
+        border-radius:11px;
+    }
+
+    .modes{
+        overflow-x:auto;
+    }
+
+    .mode{
+        min-width:90px;
+    }
+
+    .editor{
+        padding:16px;
+    }
+
+    textarea{
+        min-height:230px;
+    }
+
+    .editor-footer{
+        align-items:flex-end;
+        gap:12px;
+    }
+
+    .result-grid{
+        grid-template-columns:1fr;
+    }
+
+    .summary-card,
+    .card{
+        padding:19px;
+    }
+
+    .results{
+        margin-bottom:60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+
+    <div class="brand">
+
+        <div class="brand-mark">I</div>
+
+        Insight
+
+        <div class="brand-sub">AI</div>
+
+    </div>
+
+    <div class="nav-right">
+
+        <div class="online">
+
+            <div class="online-dot"></div>
+
+            AI engine online
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ✦ AI READING OS
+        </div>
+
+        <h1>
+            Turn information into
+            <span>understanding.</span>
+        </h1>
+
+        <p id="heroText">
+            Paste any article, research paper or long-form text.
+            Insight extracts the ideas, concepts and facts that actually matter.
+        </p>
+
+    </section>
+
+
+    <section class="workspace">
+
+        <div class="toolbar">
+
+            <div class="toolbar-left">
+
+                <div class="window-dot"></div>
+                <div class="window-dot"></div>
+                <div class="window-dot"></div>
+
+                <div class="tool-title">
+                    <span id="toolbarTitle">New reading</span>
+                </div>
+
+            </div>
+
+            <div class="tool-title">
+                <span id="toolbarMode">AI Analysis</span>
+            </div>
+
+        </div>
+
+
+        <div class="modes">
+
+            <button class="mode active" data-mode="analyze">
+                ANALYZE
+            </button>
+
+            <button class="mode" data-mode="explain">
+                EXPLAIN
+            </button>
+
+            <button class="mode" data-mode="summarize">
+                SUMMARIZE
+            </button>
+
+            <button class="mode" data-mode="question">
+                ASK
+            </button>
+
+        </div>
+
+
+        <div class="editor">
+
+            <textarea
+                id="article"
+                maxlength="20000"
+                placeholder="Paste your article here..."
+            ></textarea>
+
+
+            <div class="editor-footer">
+
+                <div class="counter">
+
+                    <span id="count">0</span>
+                    / 20,000 characters
+
+                </div>
+
+
+                <button
+                    class="action"
+                    id="analyzeBtn"
+                >
+
+                    <span id="buttonText">
+                        Analyze
+                    </span>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="loading"
+            id="loading"
+        >
+
+            <div class="loader"></div>
+
+            <span id="loadingText">
+                Insight is reading your article...
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <div
+        class="error"
+        id="error"
+    ></div>
+
+
+    <section
+        class="results"
+        id="results"
+    >
+
+        <!-- ANALYZE RESULT -->
+
+        <div id="analyzeResult">
+
+            <div class="result-top">
+
+                <div class="result-label">
+                    AI Analysis
+                </div>
+
+                <h2
+                    class="result-title"
+                    id="title"
+                ></h2>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="section-label">
+                    Summary
+                </div>
+
+                <p
+                    class="summary-text"
+                    id="summary"
+                ></p>
+
+            </div>
+
+
+            <div class="result-grid">
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+                            ✓
+                        </div>
+
+                        Important Points
+
+                    </div>
+
+                    <ul
+                        class="list"
+                        id="points"
+                    ></ul>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+                            ◇
+                        </div>
+
+                        Key Concepts
+
+                    </div>
+
+                    <div
+                        class="concepts"
+                        id="concepts"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card facts-card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        #
+                    </div>
+
+                    Facts & Evidence
+
+                </div>
+
+                <div id="facts"></div>
+
+            </div>
+
+
+            <div class="card insight-card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ✦
+                    </div>
+
+                    Main Insight
+
+                </div>
+
+                <p
+                    class="insight-text"
+                    id="insight"
+                ></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXPLAIN RESULT -->
+
+        <div id="explainResult" style="display:none">
+
+            <div class="result-top">
+
+                <div class="result-label">
+                    Explanation
+                </div>
+
+                <h2
+                    class="result-title"
+                    id="explainTitle"
+                ></h2>
+
+            </div>
+
+
+            <div class="card explain-card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ?
+                    </div>
+
+                    Explanation
+
+                </div>
+
+                <p
+                    class="explain-text"
+                    id="explanation"
+                ></p>
+
+            </div>
+
+
+            <div class="result-grid">
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+                            ◇
+                        </div>
+
+                        Key Ideas
+
+                    </div>
+
+                    <ul
+                        class="list"
+                        id="explainPoints"
+                    ></ul>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+                            ✦
+                        </div>
+
+                        In Simple Terms
+
+                    </div>
+
+                    <p
+                        class="simple-text"
+                        id="simpleExplanation"
+                    ></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY RESULT -->
+
+        <div id="summaryResult" style="display:none">
+
+            <div class="result-top">
+
+                <div class="result-label">
+                    Summary
+                </div>
+
+                <h2
+                    class="result-title"
+                    id="summaryTitle"
+                ></h2>
+
+            </div>
+
+
+            <div class="card explain-card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ≈
+                    </div>
+
+                    TL;DR
+
+                </div>
+
+                <p
+                    class="explain-text"
+                    id="summaryMain"
+                ></p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ✓
+                    </div>
+
+                    Key Takeaways
+
+                </div>
+
+                <ul
+                    class="list"
+                    id="summaryPoints"
+                ></ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION RESULT -->
+
+        <div id="questionResult" style="display:none">
+
+            <div class="result-top">
+
+                <div class="result-label">
+                    Answer
+                </div>
+
+                <h2
+                    class="result-title"
+                    id="questionTitle"
+                ></h2>
+
+            </div>
+
+
+            <div class="card answer-card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ?
+                    </div>
+
+                    Answer
+
+                </div>
+
+                <p
+                    class="answer-text"
+                    id="answer"
+                ></p>
+
+            </div>
+
+
+            <div class="result-grid">
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+                            ◇
+                        </div>
+
+                        Key Concepts
+
+                    </div>
+
+                    <div
+                        class="concepts"
+                        id="questionConcepts"
+                    ></div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-icon">
+                            #
+                        </div>
+
+                        Relevant Facts
+
+                    </div>
+
+                    <div id="questionFacts"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- UNSUPPORTED RESULT -->
+
+        <div id="unsupportedResult" style="display:none">
+
+            <div class="unsupported">
+
+                <div class="unsupported-icon">
+                    ✦
+                </div>
+
+                <h2>
+                    Insight isn't a chatbot.
+                </h2>
+
+                <p>
+                    Insight is an AI-powered Reading OS built
+                    to help you understand, explain, summarize
+                    and analyze information.
+                </p>
+
+                <div class="try-list">
+
+                    <div class="try">
+                        Explain AI
+                    </div>
+
+                    <div class="try">
+                        Summarize this
+                    </div>
+
+                    <div class="try">
+                        Analyze this article
+                    </div>
+
+                    <div class="try">
+                        What is quantum computing?
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    Insight AI · Reading intelligence for the modern web
+</footer>
+
+
+<script>
+
+const article = document.getElementById("article");
+const count = document.getElementById("count");
+
+const button = document.getElementById("analyzeBtn");
+const buttonText = document.getElementById("buttonText");
+
+const loading = document.getElementById("loading");
+const loadingText = document.getElementById("loadingText");
+
+const results = document.getElementById("results");
+const error = document.getElementById("error");
+
+const modes = document.querySelectorAll(".mode");
+
+let currentMode = "analyze";
+
+
+const modeConfig = {
+
+    analyze:{
+        button:"Analyze",
+        toolbar:"AI Analysis",
+        placeholder:"Paste your article, research paper or long-form text here...",
+        loading:"Insight is reading your article..."
+    },
+
+    explain:{
+        button:"Explain",
+        toolbar:"AI Explanation",
+        placeholder:"What do you want Insight to explain?  e.g. Explain AI",
+        loading:"Insight is building an explanation..."
+    },
+
+    summarize:{
+        button:"Summarize",
+        toolbar:"AI Summary",
+        placeholder:"Paste the content you want summarized...",
+        loading:"Insight is finding what matters..."
+    },
+
+    question:{
+        button:"Ask",
+        toolbar:"AI Answer",
+        placeholder:"Ask something you want to understand...",
+        loading:"Insight is thinking through your question..."
+    }
+
+};
+
+
+modes.forEach(mode => {
+
+    mode.addEventListener("click", () => {
+
+        modes.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        mode.classList.add("active");
+
+        currentMode = mode.dataset.mode;
+
+        const config = modeConfig[currentMode];
+
+        buttonText.textContent = config.button;
+
+        document.getElementById("toolbarMode").textContent =
+            config.toolbar;
+
+        article.placeholder =
+            config.placeholder;
+
+        loadingText.textContent =
+            config.loading;
+
+        error.style.display = "none";
+
+        results.style.display = "none";
+
+    });
+
+});
+
+
+article.addEventListener("input", () => {
+
+    count.textContent =
+        article.value.length.toLocaleString();
+
+});
+
+
+button.addEventListener("click", runInsight);
+
+
+/*
+=====================================================
+RUN INSIGHT
+=====================================================
+*/
+
+async function runInsight(){
+
+    const text = article.value.trim();
+
+    error.style.display = "none";
+
+    if(!text){
+
+        error.textContent =
+            currentMode === "analyze" || currentMode === "summarize"
+                ? "Add some content first."
+                : "Ask Insight something first.";
+
+        error.style.display = "block";
+
+        article.focus();
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+
+    buttonText.textContent = "Working...";
+
+    loading.style.display = "block";
+
+    results.style.display = "none";
+
+
+    try{
+
+        const response = await fetch(
+            "/api/analyze",
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    text:text
+                })
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if(!response.ok){
+
+            throw new Error(
+                data.details ||
+                data.error ||
+                "Insight request failed."
+            );
+
+        }
+
+
+        render(data);
+
+
+    }catch(err){
+
+        error.textContent =
+            err.message ||
+            "Something went wrong.";
+
+        error.style.display =
+            "block";
+
+    }finally{
+
+        button.disabled = false;
+
+        buttonText.textContent =
+            modeConfig[currentMode].button;
+
+        loading.style.display =
+            "none";
+
+    }
+
+}
+
+
+/*
+=====================================================
+HELPERS
+=====================================================
+*/
+
+function hideAllResults(){
+
+    document.getElementById("analyzeResult").style.display = "none";
+
+    document.getElementById("explainResult").style.display = "none";
+
+    document.getElementById("summaryResult").style.display = "none";
+
+    document.getElementById("questionResult").style.display = "none";
+
+    document.getElementById("unsupportedResult").style.display = "none";
+
+}
+
+
+function showResult(id){
+
+    hideAllResults();
+
+    document.getElementById(id).style.display = "block";
+
+}
+
+
+function fillList(elementId, items){
+
+    const element =
+        document.getElementById(elementId);
+
+    element.innerHTML = "";
+
+    (items || []).forEach(item => {
+
+        const li =
+            document.createElement("li");
+
+        li.textContent =
+            item;
+
+        element.appendChild(li);
+
+    });
+
+}
+
+
+function fillConcepts(elementId, items){
+
+    const element =
+        document.getElementById(elementId);
+
+    element.innerHTML = "";
+
+    (items || []).forEach(item => {
+
+        const tag =
+            document.createElement("div");
+
+        tag.className =
+            "concept";
+
+        tag.textContent =
+            item;
+
+        element.appendChild(tag);
+
+    });
+
+}
+
+
+function fillFacts(elementId, items){
+
+    const element =
+        document.getElementById(elementId);
+
+    element.innerHTML = "";
+
+    (items || []).forEach(item => {
+
+        const fact =
+            document.createElement("div");
+
+        fact.className =
+            "fact";
+
+
+        const value =
+            document.createElement("div");
+
+        value.className =
+            "fact-value";
+
+        value.textContent =
+            item.value || "";
+
+
+        const context =
+            document.createElement("div");
+
+        context.className =
+            "fact-context";
+
+        context.textContent =
+            item.context || "";
+
+
+        fact.appendChild(value);
+        fact.appendChild(context);
+
+        element.appendChild(fact);
+
+    });
+
+}
+
+
+/*
+=====================================================
+RENDER
+=====================================================
+*/
+
+function render(data){
+
+    results.style.display = "block";
+
+    const type =
+        data.type || currentMode;
+
+
+    /*
+    ANALYZE
+    */
+
+    if(type === "analyze"){
+
+        showResult("analyzeResult");
+
+        document.getElementById("title")
+            .textContent =
+            data.title || "Untitled";
+
+
+        document.getElementById("summary")
+            .textContent =
+            data.summary || "";
+
+
+        fillList(
+            "points",
+            data.important_points
+        );
+
+
+        fillConcepts(
+            "concepts",
+            data.key_concepts
+        );
+
+
+        fillFacts(
+            "facts",
+            data.facts
+        );
+
+
+        document.getElementById("insight")
+            .textContent =
+            data.main_insight || "";
+
+    }
+
+
+    /*
+    EXPLAIN
+    */
+
+    else if(type === "explain"){
+
+        showResult("explainResult");
+
+        document.getElementById("explainTitle")
+            .textContent =
+            data.title || "Explanation";
+
+
+        document.getElementById("explanation")
+            .textContent =
+            data.summary || data.main_insight || "";
+
+
+        fillList(
+            "explainPoints",
+            data.important_points
+        );
+
+
+        document.getElementById("simpleExplanation")
+            .textContent =
+            data.main_insight ||
+            data.summary ||
+            "";
+
+    }
+
+
+    /*
+    SUMMARIZE
+    */
+
+    else if(type === "summarize"){
+
+        showResult("summaryResult");
+
+        document.getElementById("summaryTitle")
+            .textContent =
+            data.title || "Summary";
+
+
+        document.getElementById("summaryMain")
+            .textContent =
+            data.summary || "";
+
+
+        fillList(
+            "summaryPoints",
+            data.important_points
+        );
+
+    }
+
+
+    /*
+    QUESTION
+    */
+
+    else if(type === "question"){
+
+        showResult("questionResult");
+
+        document.getElementById("questionTitle")
+            .textContent =
+            data.title || "Answer";
+
+
+        document.getElementById("answer")
+            .textContent =
+            data.summary ||
+            data.main_insight ||
+            "";
+
+
+        fillConcepts(
+            "questionConcepts",
+            data.key_concepts
+        );
+
+
+        fillFacts(
+            "questionFacts",
+            data.facts
+        );
+
+    }
+
+
+    /*
+    UNSUPPORTED
+    */
+
+    else if(type === "unsupported"){
+
+        showResult("unsupportedResult");
+
+    }
+
+
+    /*
+    FALLBACK
+    */
+
+    else{
+
+        showResult("analyzeResult");
+
+        document.getElementById("title")
+            .textContent =
+            data.title || "Insight";
+
+
+        document.getElementById("summary")
+            .textContent =
+            data.summary || "";
+
+
+        fillList(
+            "points",
+            data.important_points
+        );
+
+
+        fillConcepts(
+            "concepts",
+            data.key_concepts
+        );
+
+
+        fillFacts(
+            "facts",
+            data.facts
+        );
+
+
+        document.getElementById("insight")
+            .textContent =
+            data.main_insight || "";
+
+    }
+
+
+    setTimeout(() => {
+
+        results.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    },100);
+
+}
+
+
+/*
+=====================================================
+TRY EXAMPLES
+=====================================================
+*/
+
+document.querySelectorAll(".try").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        const value =
+            item.textContent.trim();
+
+        if(value === "Explain AI"){
+
+            currentMode = "explain";
+
+        }else if(value === "Summarize this"){
+
+            currentMode = "summarize";
+
+        }else if(value === "Analyze this article"){
+
+            currentMode = "analyze";
+
+        }else{
+
+            currentMode = "question";
+
+        }
+
+
+        modes.forEach(mode => {
+
+            mode.classList.toggle(
+                "active",
+                mode.dataset.mode === currentMode
+            );
+
+        });
+
+
+        const config =
+            modeConfig[currentMode];
+
+
+        buttonText.textContent =
+            config.button;
+
+        document.getElementById("toolbarMode")
+            .textContent =
+            config.toolbar;
+
+        article.placeholder =
+            config.placeholder;
+
+        article.focus();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
