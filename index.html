@@ -1,3092 +1,3235 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- ================================
-         INSIGHT AI — SEO
-    ================================= -->
-
-    <meta
-        name="google-site-verification"
-        content="HKcPiwZijV9S2P1pVQIFkFrbgFW5QUyk7wy-G9qDnl0"
-    >
-
-    <title>Insight AI — AI Reading OS</title>
-
-    <meta
-        name="description"
-        content="Insight AI is an AI Reading OS that turns articles, research papers and complex information into clear, useful knowledge."
-    >
-
-    <meta
-        name="keywords"
-        content="Insight AI, AI Reading OS, AI reader, article summarizer, AI analysis, research analysis, AI learning, document analysis"
-    >
-
-    <meta
-        name="author"
-        content="Insight AI"
-    >
-
-    <meta
-        name="robots"
-        content="index, follow"
-    >
-
-    <meta
-        name="googlebot"
-        content="index, follow"
-    >
-
-    <!-- CANONICAL -->
-
-    <link
-        rel="canonical"
-        href="https://insight-ai-do5b.onrender.com/"
-    >
-
-    <!-- ================================
-         OPEN GRAPH
-    ================================= -->
-
-    <meta
-        property="og:type"
-        content="website"
-    >
-
-    <meta
-        property="og:title"
-        content="Insight AI — AI Reading OS"
-    >
-
-    <meta
-        property="og:description"
-        content="Turn information into understanding with Insight AI."
-    >
-
-    <meta
-        property="og:url"
-        content="https://insight-ai-do5b.onrender.com/"
-    >
+<meta name="google-site-verification"
+      content="HKcPiwZijV9S2P1pVQIFkFrbgFW5QUyk7wy-G9qDnl0">
 
-    <meta
-        property="og:site_name"
-        content="Insight AI"
-    >
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ================================
-         TWITTER
-    ================================= -->
+<title>Insight — AI Reading OS</title>
 
-    <meta
-        name="twitter:card"
-        content="summary_large_image"
-    >
+<meta name="description"
+      content="Insight is an AI Reading OS that turns articles, research papers and complex information into clear, useful understanding.">
 
-    <meta
-        name="twitter:title"
-        content="Insight AI — AI Reading OS"
-    >
+<meta name="keywords"
+      content="Insight AI, AI Reading OS, AI reader, article summarizer, AI analysis, research analysis, AI learning">
 
-    <meta
-        name="twitter:description"
-        content="Turn information into understanding."
-    >
+<meta name="author" content="Insight AI">
 
-    <!-- ================================
-         FAVICON
-    ================================= -->
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="/logo.png"
-    >
+<link rel="canonical"
+      href="https://insight-ai-do5b.onrender.com/">
 
-    <!-- ================================
-         FONTS
-    ================================= -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insight — AI Reading OS">
+<meta property="og:description"
+      content="Turn information into understanding with Insight.">
+<meta property="og:url"
+      content="https://insight-ai-do5b.onrender.com/">
+<meta property="og:site_name" content="Insight">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Insight — AI Reading OS">
+<meta name="twitter:description"
+      content="Turn information into understanding.">
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+<link rel="icon" type="image/png" href="/logo.png">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- ================================
-         CSS
-    ================================= -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
 
-    <style>
+<style>
 
-        *{
-            box-sizing:border-box;
-            margin:0;
-            padding:0;
-        }
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
 
-        :root{
+:root{
+    --bg:#f7f7f8;
+    --surface:#ffffff;
+    --surface-soft:#fafafa;
+    --border:#e6e6e9;
 
-            --bg:#090a0c;
+    --text:#15151a;
+    --secondary:#686872;
+    --muted:#92929b;
 
-            --surface:#101216;
-            --surface-2:#0e1014;
+    --accent:#6d45e8;
+    --accent-dark:#5732ce;
+    --accent-soft:#f0ebff;
 
-            --border:#22262d;
-            --border-hover:#30353e;
+    --green:#22a45a;
 
-            --text:#f4f5f7;
-            --secondary:#a2a7b0;
-            --muted:#6f7580;
+    --shadow:0 20px 60px rgba(20,20,30,.08);
+}
 
-            --accent:#8b5cf6;
-            --accent-light:#a78bfa;
+html{
+    scroll-behavior:smooth;
+}
 
-            --accent-soft:rgba(139,92,246,.12);
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+}
 
-            --green:#4ade80;
-        }
+button,
+textarea{
+    font-family:inherit;
+}
 
-        html{
-            scroll-behavior:smooth;
-        }
+button{
+    cursor:pointer;
+}
 
-        body{
+a{
+    color:inherit;
+    text-decoration:none;
+}
 
-            min-height:100vh;
+/* =========================
+   NAV
+========================= */
 
-            background:var(--bg);
+.nav{
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 34px;
+
+    position:sticky;
+    top:0;
+    z-index:100;
 
-            color:var(--text);
+    background:rgba(247,247,248,.88);
+    backdrop-filter:blur(20px);
 
-            font-family:
-                Inter,
-                Arial,
-                sans-serif;
+    border-bottom:1px solid rgba(0,0,0,.06);
+}
 
-            -webkit-font-smoothing:antialiased;
-        }
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
 
-        body::before{
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
 
-            content:"";
+.brand-mark{
+    width:30px;
+    height:30px;
 
-            position:fixed;
+    display:grid;
+    place-items:center;
 
-            width:750px;
-            height:550px;
+    border-radius:9px;
 
-            top:-280px;
-            left:50%;
+    background:#17171b;
+    color:white;
 
-            transform:translateX(-50%);
+    font-size:13px;
+    font-weight:800;
+}
 
-            background:
-                radial-gradient(
-                    ellipse,
-                    rgba(139,92,246,.11),
-                    transparent 65%
-                );
+.brand-sub{
+    color:#9999a2;
+    font-weight:500;
+    margin-left:1px;
+}
 
-            pointer-events:none;
-        }
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
 
+    color:#777780;
+    font-size:12px;
+    font-weight:600;
+}
 
-        /* ================================
-           NAV
-        ================================= */
+.nav-links a:hover{
+    color:var(--text);
+}
 
-        .nav{
+.nav-status{
+    display:flex;
+    align-items:center;
+    gap:7px;
 
-            height:68px;
+    color:#777780;
+    font-size:11px;
+}
 
-            border-bottom:
-                1px solid rgba(255,255,255,.06);
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#2dbb69;
+    box-shadow:0 0 10px rgba(45,187,105,.4);
+}
 
-            display:flex;
+/* =========================
+   PAGE
+========================= */
 
-            align-items:center;
+.page{
+    width:min(1120px,calc(100% - 40px));
+    margin:auto;
+}
 
-            justify-content:space-between;
+/* =========================
+   HERO
+========================= */
 
-            padding:0 32px;
+.hero{
+    text-align:center;
+    padding:100px 0 65px;
+}
 
-            position:sticky;
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
 
-            top:0;
+    padding:8px 12px;
 
-            z-index:20;
+    border:1px solid #e4defa;
+    border-radius:999px;
 
-            background:
-                rgba(9,10,12,.84);
+    background:#faf8ff;
 
-            backdrop-filter:
-                blur(18px);
-        }
+    color:#7655d7;
 
-        .brand{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
 
-            display:flex;
+    margin-bottom:23px;
+}
 
-            align-items:center;
+.hero h1{
+    max-width:850px;
+    margin:auto;
 
-            gap:10px;
+    font-size:clamp(44px,7vw,78px);
+    line-height:.98;
 
-            font-weight:700;
+    letter-spacing:-4px;
+    font-weight:800;
+}
 
-            font-size:16px;
+.hero h1 span{
+    color:var(--accent);
+}
 
-            letter-spacing:-.3px;
-        }
+.hero p{
+    max-width:650px;
+    margin:24px auto 0;
 
-        .brand-mark{
+    color:var(--secondary);
 
-            width:28px;
-            height:28px;
+    font-size:16px;
+    line-height:1.75;
+}
 
-            border-radius:8px;
+.hero-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
 
-            display:grid;
+    margin-top:28px;
+}
 
-            place-items:center;
+.hero-btn{
+    padding:12px 18px;
 
-            background:
-                var(--accent);
+    border-radius:9px;
 
-            color:white;
+    border:1px solid var(--border);
 
-            font-size:13px;
+    background:white;
 
-            font-weight:700;
+    color:#292930;
 
-            box-shadow:
-                0 0 20px
-                rgba(139,92,246,.25);
-        }
+    font-size:12px;
+    font-weight:700;
 
-        .brand-sub{
+    transition:.2s;
+}
 
-            color:#656b75;
+.hero-btn.primary{
+    background:#17171b;
+    color:white;
+    border-color:#17171b;
+}
 
-            font-weight:500;
+.hero-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
 
-            margin-left:2px;
-        }
+/* =========================
+   WORKSPACE
+========================= */
 
-        .nav-right{
+.workspace{
+    width:min(920px,100%);
+    margin:auto;
 
-            display:flex;
+    background:var(--surface);
 
-            align-items:center;
-        }
+    border:1px solid var(--border);
+    border-radius:16px;
 
-        .online{
+    overflow:hidden;
 
-            display:flex;
+    box-shadow:var(--shadow);
+}
 
-            align-items:center;
+.toolbar{
+    min-height:52px;
 
-            gap:7px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 
-            color:#7f8792;
+    padding:0 17px;
 
-            font-size:11px;
-        }
+    background:#fbfbfc;
 
-        .online-dot{
+    border-bottom:1px solid var(--border);
+}
 
-            width:6px;
-            height:6px;
+.toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
 
-            border-radius:50%;
+.window-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#d1d1d5;
+}
 
-            background:
-                var(--green);
+.tool-title{
+    margin-left:7px;
 
-            box-shadow:
-                0 0 8px
-                rgba(74,222,128,.6);
-        }
+    color:#85858e;
 
+    font-size:11px;
+}
 
-        /* ================================
-           PAGE
-        ================================= */
+.modes{
+    display:flex;
+    gap:5px;
 
-        .page{
+    padding:6px;
 
-            width:
-                min(
-                    1120px,
-                    calc(100% - 40px)
-                );
+    border-bottom:1px solid var(--border);
 
-            margin:auto;
-        }
+    background:#f9f9fa;
 
+    overflow-x:auto;
+}
 
-        /* ================================
-           HERO
-        ================================= */
+.mode{
+    flex:1;
+    min-width:100px;
 
-        .hero{
+    padding:10px;
 
-            padding:78px 0 46px;
+    border:1px solid transparent;
+    border-radius:8px;
 
-            text-align:center;
-        }
+    background:transparent;
 
-        .eyebrow{
+    color:#85858d;
 
-            display:inline-flex;
+    font-size:10px;
+    font-weight:700;
 
-            align-items:center;
+    transition:.2s;
+}
 
-            gap:7px;
+.mode:hover{
+    background:#f0f0f2;
+    color:#55555e;
+}
 
-            padding:7px 11px;
+.mode.active{
+    background:white;
 
-            border:
-                1px solid #272b33;
+    color:var(--accent);
 
-            border-radius:7px;
+    border-color:#e4defa;
 
-            color:#9c8bdc;
+    box-shadow:0 3px 12px rgba(0,0,0,.04);
+}
 
-            background:
-                rgba(139,92,246,.06);
+.editor{
+    padding:24px;
+}
 
-            font-size:10px;
+textarea{
+    width:100%;
+    min-height:275px;
 
-            font-weight:600;
+    resize:vertical;
 
-            letter-spacing:.7px;
+    border:0;
+    outline:0;
 
-            text-transform:uppercase;
+    background:transparent;
 
-            margin-bottom:20px;
-        }
+    color:#25252b;
 
-        .hero h1{
+    font-size:14px;
+    line-height:1.85;
+}
 
-            font-size:
-                clamp(
-                    40px,
-                    6vw,
-                    64px
-                );
+textarea::placeholder{
+    color:#b1b1b8;
+}
 
-            line-height:1.02;
+.editor-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 
-            letter-spacing:-3px;
+    padding-top:16px;
 
-            font-weight:700;
-        }
+    border-top:1px solid #eeeeef;
+}
 
-        .hero h1 span{
+.counter{
+    color:#a0a0a8;
+    font-size:10px;
+}
 
-            color:
-                var(--accent-light);
-        }
+.action{
+    display:flex;
+    align-items:center;
+    gap:9px;
 
-        .hero p{
+    padding:11px 17px;
 
-            max-width:590px;
+    border:0;
+    border-radius:9px;
 
-            margin:18px auto 0;
+    background:#17171b;
+    color:white;
 
-            color:
-                var(--secondary);
+    font-size:12px;
+    font-weight:700;
 
-            font-size:15px;
+    transition:.2s;
+}
 
-            line-height:1.7;
-        }
+.action:hover{
+    background:#29292e;
+    transform:translateY(-1px);
+}
 
+.action:disabled{
+    opacity:.55;
+    cursor:wait;
+}
 
-        /* ================================
-           WORKSPACE
-        ================================= */
+/* =========================
+   LOADING
+========================= */
 
-        .workspace{
+.loading{
+    display:none;
 
-            width:
-                min(900px,100%);
+    padding:35px;
 
-            margin:auto;
+    text-align:center;
 
-            border:
-                1px solid var(--border);
+    border-top:1px solid var(--border);
 
-            border-radius:14px;
+    color:#85858d;
 
-            background:
-                var(--surface);
+    font-size:12px;
+}
 
-            overflow:hidden;
+.loader{
+    width:22px;
+    height:22px;
 
-            box-shadow:
-                0 25px 70px
-                rgba(0,0,0,.28);
-        }
+    margin:0 auto 12px;
 
+    border:2px solid #e4e4e7;
+    border-top-color:var(--accent);
 
-        /* ================================
-           TOOLBAR
-        ================================= */
+    border-radius:50%;
 
-        .toolbar{
+    animation:spin .7s linear infinite;
+}
 
-            min-height:50px;
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
 
-            display:flex;
+/* =========================
+   ERROR
+========================= */
 
-            align-items:center;
+.error{
+    display:none;
 
-            justify-content:space-between;
+    width:min(920px,100%);
+    margin:14px auto 0;
 
-            padding:0 16px;
+    padding:13px 15px;
 
-            border-bottom:
-                1px solid var(--border);
+    border:1px solid #f0cfd3;
+    border-radius:9px;
 
-            background:
-                var(--surface-2);
-        }
+    background:#fff5f6;
 
-        .toolbar-left{
+    color:#bd4f5c;
 
-            display:flex;
+    font-size:11px;
+}
 
-            align-items:center;
+/* =========================
+   RESULTS
+========================= */
 
-            gap:8px;
-        }
+.results{
+    display:none;
 
-        .window-dot{
+    width:min(920px,100%);
 
-            width:7px;
-            height:7px;
+    margin:35px auto 100px;
 
-            border-radius:50%;
+    animation:fadeUp .4s ease;
+}
 
-            background:#383d46;
-        }
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
 
-        .tool-title{
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
 
-            margin-left:6px;
+.result-top{
+    margin-bottom:18px;
+}
 
-            color:#8c929c;
+.result-label{
+    color:var(--accent);
 
-            font-size:11px;
-        }
+    font-size:10px;
+    font-weight:800;
 
+    text-transform:uppercase;
+    letter-spacing:1px;
 
-        /* ================================
-           MODES
-        ================================= */
+    margin-bottom:8px;
+}
 
-        .modes{
+.result-title{
+    font-size:28px;
+    line-height:1.25;
+    letter-spacing:-1px;
+}
 
-            display:flex;
+.summary-card,
+.card{
+    background:white;
 
-            align-items:center;
+    border:1px solid var(--border);
 
-            gap:4px;
+    border-radius:13px;
 
-            padding:4px;
+    padding:23px;
+}
 
-            border-bottom:
-                1px solid var(--border);
+.summary-card{
+    margin-bottom:12px;
+}
 
-            background:#0c0e12;
-        }
+.card + .card{
+    margin-top:12px;
+}
 
-        .mode{
+.section-label{
+    color:#8b8b94;
 
-            flex:1;
+    font-size:10px;
+    font-weight:800;
 
-            border:
-                1px solid transparent;
+    text-transform:uppercase;
+    letter-spacing:.8px;
 
-            border-radius:7px;
+    margin-bottom:11px;
+}
 
-            padding:9px 10px;
+.summary-text,
+.simple-text{
+    color:#62626b;
 
-            background:transparent;
+    font-size:14px;
+    line-height:1.8;
+}
 
-            color:#686f79;
+.result-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
 
-            font-family:inherit;
+.card-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
 
-            font-size:10px;
+    color:#34343b;
 
-            font-weight:600;
+    font-size:12px;
+    font-weight:700;
 
-            cursor:pointer;
+    margin-bottom:16px;
+}
 
-            transition:.2s;
-        }
+.card-icon{
+    width:25px;
+    height:25px;
 
-        .mode:hover{
+    display:grid;
+    place-items:center;
 
-            color:#aeb3bb;
+    border-radius:7px;
 
-            background:#12151a;
-        }
+    background:var(--accent-soft);
 
-        .mode.active{
+    color:var(--accent);
 
-            color:#ddd7ff;
+    font-size:11px;
+}
 
-            background:
-                var(--accent-soft);
+.list{
+    list-style:none;
+}
 
-            border-color:
-                rgba(139,92,246,.25);
+.list li{
+    padding:9px 0;
 
-            box-shadow:
-                0 0 18px
-                rgba(139,92,246,.06);
-        }
+    border-bottom:1px solid #eeeeef;
 
+    color:#66666f;
 
-        /* ================================
-           EDITOR
-        ================================= */
+    font-size:13px;
+    line-height:1.6;
+}
 
-        .editor{
+.list li:first-child{
+    padding-top:0;
+}
 
-            padding:22px;
-        }
+.list li:last-child{
+    border-bottom:0;
+    padding-bottom:0;
+}
 
-        textarea{
+.concepts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
 
-            width:100%;
+.concept{
+    padding:7px 9px;
 
-            min-height:270px;
+    border:1px solid #e5e1f5;
+    border-radius:7px;
 
-            resize:vertical;
+    background:#faf8ff;
 
-            border:0;
+    color:#7155bd;
 
-            outline:0;
+    font-size:11px;
+}
 
-            background:transparent;
+.fact{
+    padding:13px 0;
 
-            color:#e7e9ed;
+    border-bottom:1px solid #eeeeef;
+}
 
-            font-family:inherit;
+.fact:last-child{
+    border-bottom:0;
+}
 
-            font-size:14px;
+.fact-value{
+    color:#44444c;
 
-            line-height:1.8;
+    font-size:13px;
+    font-weight:600;
 
-            caret-color:
-                var(--accent-light);
-        }
+    margin-bottom:4px;
+}
 
-        textarea::placeholder{
+.fact-context{
+    color:#92929a;
 
-            color:#555b65;
-        }
+    font-size:11px;
+    line-height:1.5;
+}
 
+.insight-card,
+.explain-card,
+.answer-card{
+    border-color:#e5defb;
 
-        /* ================================
-           EDITOR FOOTER
-        ================================= */
+    background:linear-gradient(
+        135deg,
+        #faf8ff,
+        #ffffff
+    );
+}
 
-        .editor-footer{
+.insight-text,
+.explain-text,
+.answer-text{
+    color:#555560;
 
-            display:flex;
+    font-size:15px;
+    line-height:1.85;
+}
 
-            justify-content:space-between;
+/* =========================
+   CHAT
+========================= */
 
-            align-items:center;
+.chat-container{
+    display:none;
 
-            padding-top:16px;
+    width:min(920px,100%);
+    margin:35px auto 100px;
 
-            border-top:
-                1px solid #1c2026;
-        }
+    animation:fadeUp .4s ease;
+}
 
-        .counter{
+.chat-header{
+    margin-bottom:20px;
+}
 
-            color:#5f6671;
+.chat-label{
+    color:var(--accent);
 
-            font-size:11px;
-        }
+    font-size:10px;
+    font-weight:800;
 
-        .action{
+    text-transform:uppercase;
+    letter-spacing:1px;
 
-            display:flex;
+    margin-bottom:7px;
+}
 
-            align-items:center;
+.chat-title{
+    font-size:29px;
+    letter-spacing:-1px;
+}
 
-            gap:8px;
+.chat-subtitle{
+    margin-top:8px;
 
-            border:0;
+    color:var(--secondary);
 
-            border-radius:8px;
+    font-size:13px;
+}
 
-            padding:10px 15px;
+.chat-box{
+    overflow:hidden;
 
-            background:#f2f2f3;
+    background:white;
 
-            color:#101114;
+    border:1px solid var(--border);
+    border-radius:15px;
 
-            font-family:inherit;
+    box-shadow:var(--shadow);
+}
 
-            font-size:12px;
+.messages{
+    min-height:390px;
+    max-height:600px;
 
-            font-weight:600;
+    padding:22px;
 
-            cursor:pointer;
+    overflow-y:auto;
 
-            transition:.2s;
-        }
+    background:#fcfcfd;
+}
 
-        .action:hover{
+.message{
+    display:flex;
 
-            background:white;
+    margin-bottom:18px;
+}
 
-            transform:
-                translateY(-1px);
-        }
+.message.user{
+    justify-content:flex-end;
+}
 
-        .action:disabled{
+.bubble{
+    max-width:75%;
 
-            opacity:.55;
+    padding:12px 14px;
 
-            cursor:wait;
+    border-radius:12px;
 
-            transform:none;
-        }
+    font-size:13px;
+    line-height:1.7;
+}
 
-        .arrow{
+.message.ai .bubble{
+    background:white;
 
-            font-size:13px;
-        }
+    border:1px solid var(--border);
 
+    color:#5f5f68;
+}
 
-        /* ================================
-           LOADING
-        ================================= */
+.message.user .bubble{
+    background:#17171b;
 
-        .loading{
+    color:white;
+}
 
-            display:none;
+.ai-name{
+    margin-bottom:5px;
 
-            padding:35px;
+    color:var(--accent);
 
-            text-align:center;
+    font-size:10px;
+    font-weight:800;
+}
 
-            border-top:
-                1px solid var(--border);
+.chat-input-area{
+    display:flex;
+    gap:9px;
 
-            color:#858b95;
+    padding:14px;
 
-            font-size:12px;
-        }
+    border-top:1px solid var(--border);
 
-        .loader{
+    background:white;
+}
 
-            width:20px;
-            height:20px;
+.chat-input{
+    flex:1;
 
-            border:
-                2px solid #292d35;
+    min-height:43px;
+    max-height:120px;
 
-            border-top-color:
-                var(--accent-light);
+    resize:none;
 
-            border-radius:50%;
+    padding:12px;
 
-            animation:
-                spin .7s linear infinite;
+    border:1px solid var(--border);
+    border-radius:9px;
 
-            margin:
-                0 auto 12px;
-        }
+    outline:none;
 
-        @keyframes spin{
+    color:#33333a;
 
-            to{
-                transform:rotate(360deg);
-            }
-        }
+    font-size:13px;
+}
 
+.chat-input:focus{
+    border-color:#c9baf4;
+}
 
-        /* ================================
-           ERROR
-        ================================= */
+.chat-send{
+    align-self:flex-end;
 
-        .error{
+    width:43px;
+    height:43px;
 
-            display:none;
+    border:0;
+    border-radius:9px;
 
-            width:
-                min(900px,100%);
+    background:#17171b;
 
-            margin:
-                14px auto 0;
+    color:white;
 
-            padding:
-                13px 15px;
+    font-size:16px;
+}
 
-            border:
-                1px solid #45262d;
+/* =========================
+   SECTION COMMON
+========================= */
 
-            border-radius:8px;
+.section{
+    padding:105px 0;
+}
 
-            background:#1b1013;
+.section-heading{
+    max-width:650px;
 
-            color:#e88391;
+    margin-bottom:35px;
+}
 
-            font-size:11px;
+.section-eyebrow{
+    color:var(--accent);
 
-            line-height:1.5;
-        }
+    font-size:10px;
+    font-weight:800;
 
+    text-transform:uppercase;
+    letter-spacing:1px;
 
-        /* ================================
-           RESULTS
-        ================================= */
+    margin-bottom:10px;
+}
 
-        .results{
+.section-heading h2{
+    font-size:42px;
+    line-height:1.1;
 
-            display:none;
+    letter-spacing:-2px;
+}
 
-            width:
-                min(900px,100%);
+.section-heading p{
+    margin-top:13px;
 
-            margin:
-                34px auto 100px;
+    color:var(--secondary);
 
-            animation:
-                fadeUp .4s ease;
-        }
+    font-size:14px;
+    line-height:1.7;
+}
 
-        @keyframes fadeUp{
+/* =========================
+   SAMPLES
+========================= */
 
-            from{
+.sample-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
 
-                opacity:0;
+    gap:14px;
+}
 
-                transform:
-                    translateY(12px);
-            }
+.sample{
+    padding:25px;
 
-            to{
+    background:white;
 
-                opacity:1;
+    border:1px solid var(--border);
+    border-radius:14px;
 
-                transform:none;
-            }
-        }
+    transition:.25s;
+}
 
-        .result-top{
+.sample:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow);
+}
 
-            margin-bottom:18px;
-        }
+.sample-number{
+    color:#aaaab1;
 
-        .result-label{
+    font-size:10px;
+    font-weight:800;
 
-            color:#8173b7;
+    margin-bottom:20px;
+}
 
-            font-size:10px;
+.sample h3{
+    font-size:19px;
+    letter-spacing:-.5px;
 
-            font-weight:600;
+    margin-bottom:9px;
+}
 
-            text-transform:uppercase;
+.sample p{
+    color:#74747d;
 
-            letter-spacing:1px;
+    font-size:12px;
+    line-height:1.7;
+}
 
-            margin-bottom:8px;
-        }
+.sample-preview{
+    margin-top:20px;
 
-        .result-title{
+    padding:15px;
 
-            font-size:27px;
+    border:1px solid #eeeeef;
+    border-radius:10px;
 
-            line-height:1.25;
+    background:#fafafa;
+}
 
-            letter-spacing:-1px;
-        }
+.preview-label{
+    color:#9a9aa2;
 
+    font-size:9px;
+    font-weight:800;
 
-        /* ================================
-           CARD
-        ================================= */
+    text-transform:uppercase;
+    letter-spacing:.8px;
 
-        .card{
+    margin-bottom:7px;
+}
 
-            border:
-                1px solid var(--border);
+.preview-text{
+    color:#505059;
 
-            border-radius:12px;
+    font-size:12px;
+    line-height:1.65;
+}
 
-            background:
-                var(--surface);
+/* =========================
+   WHY
+========================= */
 
-            padding:22px;
-        }
+.why-section{
+    padding:100px 0;
+}
 
-        .card + .card{
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
 
-            margin-top:12px;
-        }
+    gap:13px;
+}
 
-        .card-title{
+.why-card{
+    padding:25px;
 
-            display:flex;
+    background:white;
 
-            align-items:center;
+    border:1px solid var(--border);
+    border-radius:13px;
+}
 
-            gap:8px;
+.why-icon{
+    width:34px;
+    height:34px;
 
-            color:#d3d6dc;
+    display:grid;
+    place-items:center;
 
-            font-size:12px;
+    margin-bottom:20px;
 
-            font-weight:600;
+    border-radius:9px;
 
-            margin-bottom:16px;
-        }
+    background:var(--accent-soft);
 
-        .card-icon{
+    color:var(--accent);
 
-            width:24px;
-            height:24px;
+    font-size:14px;
+}
 
-            display:grid;
+.why-card h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
 
-            place-items:center;
+.why-card p{
+    color:#777780;
 
-            border-radius:6px;
+    font-size:12px;
+    line-height:1.7;
+}
 
-            background:#191c23;
+/* =========================
+   CTA
+========================= */
 
-            color:
-                var(--accent-light);
+.cta{
+    margin:30px 0 100px;
 
-            font-size:11px;
-        }
+    padding:75px 25px;
 
+    text-align:center;
 
-        /* ================================
-           SUMMARY
-        ================================= */
+    border:1px solid #e4def8;
+    border-radius:18px;
 
-        .summary-card{
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(109,69,232,.10),
+            transparent 60%
+        ),
+        white;
+}
 
-            border:
-                1px solid var(--border);
+.cta h2{
+    font-size:42px;
+    letter-spacing:-2px;
+}
 
-            border-radius:12px;
+.cta p{
+    max-width:500px;
 
-            background:
-                var(--surface);
+    margin:13px auto 23px;
 
-            padding:25px;
+    color:#777780;
 
-            margin-bottom:12px;
-        }
+    font-size:13px;
+    line-height:1.7;
+}
 
-        .section-label{
+/* =========================
+   FOUNDER
+========================= */
 
-            color:#777e89;
+.founder{
+    padding:100px 0;
 
-            font-size:10px;
+    border-top:1px solid var(--border);
+}
 
-            font-weight:600;
+.founder-card{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:45px;
 
-            text-transform:uppercase;
+    align-items:center;
 
-            letter-spacing:.9px;
+    padding:40px;
 
-            margin-bottom:12px;
-        }
+    background:white;
 
-        .summary-text{
+    border:1px solid var(--border);
+    border-radius:16px;
 
-            color:#b9bec7;
+    box-shadow:var(--shadow);
+}
 
-            font-size:14px;
+.founder-avatar{
+    width:145px;
+    height:145px;
 
-            line-height:1.8;
-        }
+    display:grid;
+    place-items:center;
 
+    border-radius:50%;
 
-        /* ================================
-           GRID
-        ================================= */
+    background:#17171b;
+    color:white;
 
-        .result-grid{
+    font-size:40px;
+    font-weight:800;
+}
 
-            display:grid;
+.founder-label{
+    color:var(--accent);
 
-            grid-template-columns:
-                1fr 1fr;
+    font-size:10px;
+    font-weight:800;
 
-            gap:12px;
-        }
+    text-transform:uppercase;
+    letter-spacing:1px;
 
+    margin-bottom:9px;
+}
 
-        /* ================================
-           LIST
-        ================================= */
+.founder h2{
+    font-size:32px;
 
-        .list{
+    letter-spacing:-1.2px;
+}
 
-            list-style:none;
-        }
+.founder-location{
+    margin-top:5px;
 
-        .list li{
+    color:#9999a1;
 
-            color:#9ea5af;
+    font-size:12px;
+}
 
-            font-size:13px;
+.founder-text{
+    max-width:650px;
 
-            line-height:1.65;
+    margin-top:17px;
 
-            padding:9px 0;
+    color:#6c6c75;
 
-            border-bottom:
-                1px solid #1b1f25;
-        }
+    font-size:14px;
+    line-height:1.8;
+}
 
-        .list li:first-child{
+.founder-social{
+    display:inline-flex;
 
-            padding-top:0;
-        }
+    margin-top:20px;
 
-        .list li:last-child{
+    padding:9px 13px;
 
-            border-bottom:0;
+    border:1px solid var(--border);
+    border-radius:8px;
 
-            padding-bottom:0;
-        }
+    color:#55555e;
 
+    font-size:11px;
+    font-weight:700;
 
-        /* ================================
-           CONCEPTS
-        ================================= */
+    transition:.2s;
+}
 
-        .concepts{
+.founder-social:hover{
+    border-color:#cbbef2;
+    color:var(--accent);
+}
 
-            display:flex;
+/* =========================
+   FOOTER
+========================= */
 
-            flex-wrap:wrap;
+footer{
+    padding:0 0 40px;
 
-            gap:7px;
-        }
+    text-align:center;
 
-        .concept{
+    color:#9a9aa2;
 
-            padding:7px 9px;
+    font-size:10px;
+}
 
-            border-radius:6px;
+.footer-brand{
+    color:#55555e;
 
-            background:#171a20;
+    font-weight:800;
 
-            border:
-                1px solid #242932;
+    margin-bottom:7px;
+}
 
-            color:#9da4ae;
+/* =========================
+   MOBILE
+========================= */
 
-            font-size:11px;
-        }
+@media(max-width:760px){
 
+    .nav{
+        padding:0 18px;
+    }
 
-        /* ================================
-           FACTS
-        ================================= */
+    .nav-links{
+        display:none;
+    }
 
-        .facts-card{
+    .nav-status{
+        display:none;
+    }
 
-            margin-top:12px;
-        }
+    .page{
+        width:calc(100% - 24px);
+    }
 
-        .fact{
+    .hero{
+        padding:75px 0 45px;
+    }
 
-            padding:13px 0;
+    .hero h1{
+        font-size:46px;
+        letter-spacing:-2.5px;
+    }
 
-            border-bottom:
-                1px solid #1b1f25;
-        }
+    .hero p{
+        font-size:14px;
+    }
 
-        .fact:last-child{
+    .hero-actions{
+        flex-direction:column;
+        align-items:center;
+    }
 
-            border-bottom:0;
-        }
+    .workspace{
+        border-radius:12px;
+    }
 
-        .fact-value{
+    .editor{
+        padding:17px;
+    }
 
-            color:#d5d9df;
+    textarea{
+        min-height:230px;
+    }
 
-            font-size:13px;
+    .result-grid,
+    .sample-grid,
+    .why-grid{
+        grid-template-columns:1fr;
+    }
 
-            font-weight:500;
+    .section{
+        padding:75px 0;
+    }
 
-            margin-bottom:4px;
-        }
+    .section-heading h2{
+        font-size:34px;
+    }
 
-        .fact-context{
+    .cta{
+        margin-bottom:70px;
+        padding:55px 20px;
+    }
 
-            color:#6f7782;
+    .cta h2{
+        font-size:34px;
+    }
 
-            font-size:11px;
+    .founder-card{
+        grid-template-columns:1fr;
 
-            line-height:1.5;
-        }
+        gap:25px;
 
+        padding:27px;
+    }
 
-        /* ================================
-           MAIN INSIGHT
-        ================================= */
+    .founder-avatar{
+        width:100px;
+        height:100px;
 
-        .insight-card{
+        font-size:28px;
+    }
 
-            margin-top:12px;
+    .founder h2{
+        font-size:28px;
+    }
 
-            border-color:#30294a;
+    .messages{
+        min-height:330px;
+    }
 
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(139,92,246,.08),
-                    rgba(139,92,246,.025)
-                );
-        }
+    .bubble{
+        max-width:88%;
+    }
+}
 
-        .insight-text{
-
-            color:#c7cbd3;
-
-            font-size:15px;
-
-            line-height:1.8;
-        }
-
-
-        /* ================================
-           EXPLAIN
-        ================================= */
-
-        .explain-card{
-
-            border-color:#30294a;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(139,92,246,.075),
-                    rgba(139,92,246,.018)
-                );
-        }
-
-        .explain-text{
-
-            color:#c7cbd3;
-
-            font-size:15px;
-
-            line-height:1.85;
-        }
-
-        .simple-card{
-
-            margin-top:12px;
-        }
-
-        .simple-text{
-
-            color:#b9bec7;
-
-            font-size:14px;
-
-            line-height:1.8;
-        }
-
-
-        /* ================================
-           ANSWER
-        ================================= */
-
-        .answer-card{
-
-            border-color:#30294a;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(139,92,246,.075),
-                    rgba(139,92,246,.018)
-                );
-        }
-
-        .answer-text{
-
-            color:#c7cbd3;
-
-            font-size:15px;
-
-            line-height:1.85;
-        }
-
-
-        /* ================================
-           UNSUPPORTED
-        ================================= */
-
-        .unsupported{
-
-            text-align:center;
-
-            padding:52px 30px;
-
-            border:
-                1px solid var(--border);
-
-            border-radius:14px;
-
-            background:
-                radial-gradient(
-                    circle at 50% 0%,
-                    rgba(139,92,246,.08),
-                    transparent 55%
-                ),
-                var(--surface);
-        }
-
-        .unsupported-icon{
-
-            width:46px;
-            height:46px;
-
-            margin:
-                0 auto 18px;
-
-            display:grid;
-
-            place-items:center;
-
-            border-radius:13px;
-
-            background:
-                var(--accent-soft);
-
-            border:
-                1px solid
-                rgba(139,92,246,.2);
-
-            color:
-                var(--accent-light);
-
-            font-size:18px;
-        }
-
-        .unsupported h2{
-
-            font-size:22px;
-
-            letter-spacing:-.6px;
-
-            margin-bottom:10px;
-        }
-
-        .unsupported p{
-
-            max-width:520px;
-
-            margin:auto;
-
-            color:#858c96;
-
-            font-size:13px;
-
-            line-height:1.7;
-        }
-
-        .try-list{
-
-            display:flex;
-
-            justify-content:center;
-
-            flex-wrap:wrap;
-
-            gap:7px;
-
-            margin-top:22px;
-        }
-
-        .try{
-
-            padding:8px 11px;
-
-            border:
-                1px solid #292d35;
-
-            border-radius:7px;
-
-            background:#12151a;
-
-            color:#8e95a0;
-
-            font-size:11px;
-
-            cursor:pointer;
-        }
-
-        .try:hover{
-
-            color:#c6cbd3;
-
-            border-color:#3a404b;
-        }
-
-
-        /* ================================
-           FOOTER
-        ================================= */
-
-        footer{
-
-            text-align:center;
-
-            padding:
-                0 0 35px;
-
-            color:#4f5660;
-
-            font-size:10px;
-        }
-
-
-        /* ================================
-           MOBILE
-        ================================= */
-
-        @media(max-width:700px){
-
-            .nav{
-
-                padding:
-                    0 18px;
-            }
-
-            .nav-right{
-
-                display:none;
-            }
-
-            .page{
-
-                width:
-                    calc(100% - 24px);
-            }
-
-            .hero{
-
-                padding:
-                    60px 0 35px;
-            }
-
-            .hero h1{
-
-                letter-spacing:-2px;
-            }
-
-            .hero p{
-
-                font-size:14px;
-            }
-
-            .workspace{
-
-                border-radius:11px;
-            }
-
-            .modes{
-
-                overflow-x:auto;
-            }
-
-            .mode{
-
-                min-width:90px;
-            }
-
-            .editor{
-
-                padding:16px;
-            }
-
-            textarea{
-
-                min-height:230px;
-            }
-
-            .editor-footer{
-
-                align-items:flex-end;
-
-                gap:12px;
-            }
-
-            .result-grid{
-
-                grid-template-columns:1fr;
-            }
-
-            .summary-card,
-            .card{
-
-                padding:19px;
-            }
-
-            .results{
-
-                margin-bottom:60px;
-            }
-
-        }
-
-    </style>
-
+</style>
 </head>
-
 
 <body>
 
+<!-- =========================
+     NAV
+========================= -->
 
-    <!-- ================================
-         NAVIGATION
-    ================================= -->
+<nav class="nav">
 
-    <nav class="nav">
+    <div class="brand">
 
-        <div class="brand">
+        <div class="brand-mark">
+            I
+        </div>
 
-            <div class="brand-mark">
-                I
-            </div>
+        Insight
 
-            Insight
+        <div class="brand-sub">
+            AI
+        </div>
 
-            <div class="brand-sub">
-                AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#workspaceSection">Workspace</a>
+        <a href="#examples">Examples</a>
+        <a href="#why">Why Insight</a>
+        <a href="#founder">Founder</a>
+
+    </div>
+
+    <div class="nav-status">
+
+        <span class="status-dot"></span>
+
+        AI engine online
+
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="eyebrow">
+        ✦ AI READING OS
+    </div>
+
+    <h1>
+        Read less.
+        <span>Understand more.</span>
+    </h1>
+
+    <p>
+        Insight turns articles, research, ideas and complex information
+        into clear understanding — so you can spend less time processing
+        and more time thinking.
+    </p>
+
+    <div class="hero-actions">
+
+        <button
+            class="hero-btn primary"
+            onclick="document.getElementById('workspaceSection').scrollIntoView({behavior:'smooth'})"
+        >
+            Try Insight →
+        </button>
+
+        <button
+            class="hero-btn"
+            onclick="document.getElementById('examples').scrollIntoView({behavior:'smooth'})"
+        >
+            See how it works
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     WORKSPACE
+========================= -->
+
+<section id="workspaceSection">
+
+<section class="workspace">
+
+    <div class="toolbar">
+
+        <div class="toolbar-left">
+
+            <div class="window-dot"></div>
+            <div class="window-dot"></div>
+            <div class="window-dot"></div>
+
+            <div class="tool-title">
+                <span id="toolbarTitle">
+                    New reading
+                </span>
             </div>
 
         </div>
 
-
-        <div class="nav-right">
-
-            <div class="online">
-
-                <div class="online-dot"></div>
-
-                AI engine online
-
-            </div>
-
+        <div class="tool-title">
+            <span id="toolbarMode">
+                AI Analysis
+            </span>
         </div>
 
-    </nav>
+    </div>
 
 
+    <div class="modes">
 
-    <!-- ================================
-         MAIN
-    ================================= -->
+        <button
+            class="mode active"
+            data-mode="analyze"
+        >
+            ANALYZE
+        </button>
 
-    <main class="page">
+        <button
+            class="mode"
+            data-mode="explain"
+        >
+            EXPLAIN
+        </button>
+
+        <button
+            class="mode"
+            data-mode="summarize"
+        >
+            SUMMARIZE
+        </button>
+
+        <button
+            class="mode"
+            data-mode="question"
+        >
+            ASK
+        </button>
+
+        <button
+            class="mode"
+            data-mode="chat"
+        >
+            CHAT
+        </button>
+
+    </div>
 
 
-        <!-- HERO -->
+    <div class="editor" id="normalEditor">
 
-        <section class="hero">
+        <textarea
+            id="article"
+            maxlength="20000"
+            placeholder="Paste your article, research paper or long-form text here..."
+        ></textarea>
 
-            <div class="eyebrow">
-                ✦ AI READING OS
+        <div class="editor-footer">
+
+            <div class="counter">
+
+                <span id="count">0</span>
+                / 20,000 characters
+
             </div>
 
+            <button
+                class="action"
+                id="analyzeBtn"
+            >
 
-            <h1>
-
-                Turn information into
+                <span id="buttonText">
+                    Analyze
+                </span>
 
                 <span>
-                    understanding.
+                    →
                 </span>
 
-            </h1>
+            </button>
+
+        </div>
+
+    </div>
 
 
-            <p id="heroText">
+    <div
+        class="loading"
+        id="loading"
+    >
 
-                Paste any article, research paper or long-form text.
+        <div class="loader"></div>
 
-                Insight extracts the ideas, concepts and facts
-                that actually matter.
+        <span id="loadingText">
+            Insight is reading your article...
+        </span>
 
-            </p>
+    </div>
 
-        </section>
+</section>
 
-
-
-        <!-- ================================
-             WORKSPACE
-        ================================= -->
-
-        <section class="workspace">
+</section>
 
 
-            <!-- TOOLBAR -->
-
-            <div class="toolbar">
-
-                <div class="toolbar-left">
-
-                    <div class="window-dot"></div>
-
-                    <div class="window-dot"></div>
-
-                    <div class="window-dot"></div>
+<div
+    class="error"
+    id="error"
+></div>
 
 
-                    <div class="tool-title">
+<!-- =========================
+     RESULTS
+========================= -->
 
-                        <span id="toolbarTitle">
-                            New reading
-                        </span>
+<section
+    class="results"
+    id="results"
+>
 
+    <div id="analyzeResult">
+
+        <div class="result-top">
+
+            <div class="result-label">
+                AI Analysis
+            </div>
+
+            <h2
+                class="result-title"
+                id="title"
+            ></h2>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="section-label">
+                Summary
+            </div>
+
+            <p
+                class="summary-text"
+                id="summary"
+            ></p>
+
+        </div>
+
+        <div class="result-grid">
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ✓
                     </div>
 
-                </div>
-
-
-                <div class="tool-title">
-
-                    <span id="toolbarMode">
-                        AI Analysis
-                    </span>
+                    Important Points
 
                 </div>
+
+                <ul
+                    class="list"
+                    id="points"
+                ></ul>
 
             </div>
 
 
+            <div class="card">
 
-            <!-- MODES -->
+                <div class="card-title">
 
-            <div class="modes">
+                    <div class="card-icon">
+                        ◇
+                    </div>
 
-                <button
-                    class="mode active"
-                    data-mode="analyze"
-                >
-                    ANALYZE
-                </button>
+                    Key Concepts
 
+                </div>
 
-                <button
-                    class="mode"
-                    data-mode="explain"
-                >
-                    EXPLAIN
-                </button>
-
-
-                <button
-                    class="mode"
-                    data-mode="summarize"
-                >
-                    SUMMARIZE
-                </button>
-
-
-                <button
-                    class="mode"
-                    data-mode="question"
-                >
-                    ASK
-                </button>
+                <div
+                    class="concepts"
+                    id="concepts"
+                ></div>
 
             </div>
 
+        </div>
 
 
-            <!-- EDITOR -->
+        <div class="card">
 
-            <div class="editor">
+            <div class="card-title">
 
-                <textarea
-                    id="article"
-                    maxlength="20000"
-                    placeholder="Paste your article here..."
-                ></textarea>
-
-
-                <div class="editor-footer">
-
-
-                    <div class="counter">
-
-                        <span id="count">
-                            0
-                        </span>
-
-                        / 20,000 characters
-
-                    </div>
-
-
-
-                    <button
-                        class="action"
-                        id="analyzeBtn"
-                    >
-
-                        <span id="buttonText">
-                            Analyze
-                        </span>
-
-                        <span class="arrow">
-                            →
-                        </span>
-
-                    </button>
-
+                <div class="card-icon">
+                    #
                 </div>
+
+                Facts & Evidence
 
             </div>
 
+            <div id="facts"></div>
+
+        </div>
 
 
-            <!-- LOADING -->
+        <div class="card insight-card">
 
-            <div
-                class="loading"
-                id="loading"
-            >
+            <div class="card-title">
 
-                <div class="loader"></div>
+                <div class="card-icon">
+                    ✦
+                </div>
 
-                <span id="loadingText">
-                    Insight is reading your article...
-                </span>
+                Main Insight
 
             </div>
 
-        </section>
+            <p
+                class="insight-text"
+                id="insight"
+            ></p>
+
+        </div>
+
+    </div>
 
 
+    <div
+        id="explainResult"
+        style="display:none"
+    >
 
-        <!-- ERROR -->
+        <div class="result-top">
 
-        <div
-            class="error"
-            id="error"
-        ></div>
+            <div class="result-label">
+                Explanation
+            </div>
 
+            <h2
+                class="result-title"
+                id="explainTitle"
+            ></h2>
 
+        </div>
 
-        <!-- ================================
-             RESULTS
-        ================================= -->
+        <div class="card explain-card">
 
-        <section
-            class="results"
-            id="results"
-        >
+            <div class="card-title">
 
-
-            <!-- ANALYZE RESULT -->
-
-            <div id="analyzeResult">
-
-
-                <div class="result-top">
-
-                    <div class="result-label">
-                        AI Analysis
-                    </div>
-
-
-                    <h2
-                        class="result-title"
-                        id="title"
-                    ></h2>
-
+                <div class="card-icon">
+                    ?
                 </div>
 
-
-
-                <!-- SUMMARY -->
-
-                <div class="summary-card">
-
-                    <div class="section-label">
-                        Summary
-                    </div>
-
-
-                    <p
-                        class="summary-text"
-                        id="summary"
-                    ></p>
-
-                </div>
-
-
-
-                <!-- GRID -->
-
-                <div class="result-grid">
-
-
-                    <!-- POINTS -->
-
-                    <div class="card">
-
-                        <div class="card-title">
-
-                            <div class="card-icon">
-                                ✓
-                            </div>
-
-                            Important Points
-
-                        </div>
-
-
-                        <ul
-                            class="list"
-                            id="points"
-                        ></ul>
-
-                    </div>
-
-
-
-                    <!-- CONCEPTS -->
-
-                    <div class="card">
-
-                        <div class="card-title">
-
-                            <div class="card-icon">
-                                ◇
-                            </div>
-
-                            Key Concepts
-
-                        </div>
-
-
-                        <div
-                            class="concepts"
-                            id="concepts"
-                        ></div>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- FACTS -->
-
-                <div class="card facts-card">
-
-                    <div class="card-title">
-
-                        <div class="card-icon">
-                            #
-                        </div>
-
-                        Facts & Evidence
-
-                    </div>
-
-
-                    <div id="facts"></div>
-
-                </div>
-
-
-
-                <!-- INSIGHT -->
-
-                <div class="card insight-card">
-
-                    <div class="card-title">
-
-                        <div class="card-icon">
-                            ✦
-                        </div>
-
-                        Main Insight
-
-                    </div>
-
-
-                    <p
-                        class="insight-text"
-                        id="insight"
-                    ></p>
-
-                </div>
+                Explanation
 
             </div>
 
+            <p
+                class="explain-text"
+                id="explanation"
+            ></p>
 
+        </div>
 
-            <!-- ================================
-                 EXPLAIN RESULT
-            ================================= -->
+        <div class="result-grid">
 
-            <div
-                id="explainResult"
-                style="display:none"
-            >
+            <div class="card">
 
-                <div class="result-top">
+                <div class="card-title">
 
-                    <div class="result-label">
-                        Explanation
+                    <div class="card-icon">
+                        ◇
                     </div>
 
-
-                    <h2
-                        class="result-title"
-                        id="explainTitle"
-                    ></h2>
+                    Key Ideas
 
                 </div>
 
-
-
-                <div class="card explain-card">
-
-                    <div class="card-title">
-
-                        <div class="card-icon">
-                            ?
-                        </div>
-
-                        Explanation
-
-                    </div>
-
-
-                    <p
-                        class="explain-text"
-                        id="explanation"
-                    ></p>
-
-                </div>
-
-
-
-                <div class="result-grid">
-
-
-                    <div class="card">
-
-                        <div class="card-title">
-
-                            <div class="card-icon">
-                                ◇
-                            </div>
-
-                            Key Ideas
-
-                        </div>
-
-
-                        <ul
-                            class="list"
-                            id="explainPoints"
-                        ></ul>
-
-                    </div>
-
-
-
-                    <div class="card">
-
-                        <div class="card-title">
-
-                            <div class="card-icon">
-                                ✦
-                            </div>
-
-                            In Simple Terms
-
-                        </div>
-
-
-                        <p
-                            class="simple-text"
-                            id="simpleExplanation"
-                        ></p>
-
-                    </div>
-
-                </div>
+                <ul
+                    class="list"
+                    id="explainPoints"
+                ></ul>
 
             </div>
 
+            <div class="card">
 
+                <div class="card-title">
 
-            <!-- ================================
-                 SUMMARY RESULT
-            ================================= -->
-
-            <div
-                id="summaryResult"
-                style="display:none"
-            >
-
-                <div class="result-top">
-
-                    <div class="result-label">
-                        Summary
-                    </div>
-
-
-                    <h2
-                        class="result-title"
-                        id="summaryTitle"
-                    ></h2>
-
-                </div>
-
-
-
-                <div class="card explain-card">
-
-                    <div class="card-title">
-
-                        <div class="card-icon">
-                            ≈
-                        </div>
-
-                        TL;DR
-
-                    </div>
-
-
-                    <p
-                        class="explain-text"
-                        id="summaryMain"
-                    ></p>
-
-                </div>
-
-
-
-                <div class="card">
-
-                    <div class="card-title">
-
-                        <div class="card-icon">
-                            ✓
-                        </div>
-
-                        Key Takeaways
-
-                    </div>
-
-
-                    <ul
-                        class="list"
-                        id="summaryPoints"
-                    ></ul>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ================================
-                 QUESTION RESULT
-            ================================= -->
-
-            <div
-                id="questionResult"
-                style="display:none"
-            >
-
-                <div class="result-top">
-
-                    <div class="result-label">
-                        Answer
-                    </div>
-
-
-                    <h2
-                        class="result-title"
-                        id="questionTitle"
-                    ></h2>
-
-                </div>
-
-
-
-                <div class="card answer-card">
-
-                    <div class="card-title">
-
-                        <div class="card-icon">
-                            ?
-                        </div>
-
-                        Answer
-
-                    </div>
-
-
-                    <p
-                        class="answer-text"
-                        id="answer"
-                    ></p>
-
-                </div>
-
-
-
-                <div class="result-grid">
-
-
-                    <div class="card">
-
-                        <div class="card-title">
-
-                            <div class="card-icon">
-                                ◇
-                            </div>
-
-                            Key Concepts
-
-                        </div>
-
-
-                        <div
-                            class="concepts"
-                            id="questionConcepts"
-                        ></div>
-
-                    </div>
-
-
-
-                    <div class="card">
-
-                        <div class="card-title">
-
-                            <div class="card-icon">
-                                #
-                            </div>
-
-                            Relevant Facts
-
-                        </div>
-
-
-                        <div id="questionFacts"></div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- ================================
-                 UNSUPPORTED
-            ================================= -->
-
-            <div
-                id="unsupportedResult"
-                style="display:none"
-            >
-
-                <div class="unsupported">
-
-
-                    <div class="unsupported-icon">
+                    <div class="card-icon">
                         ✦
                     </div>
 
+                    In Simple Terms
 
-                    <h2>
-                        Insight isn't a chatbot.
-                    </h2>
+                </div>
 
+                <p
+                    class="simple-text"
+                    id="simpleExplanation"
+                ></p>
 
-                    <p>
+            </div>
 
-                        Insight is an AI-powered Reading OS
-                        built to help you understand, explain,
-                        summarize and analyze information.
+        </div>
 
-                    </p>
-
-
-
-                    <div class="try-list">
+    </div>
 
 
-                        <div class="try">
-                            Explain AI
-                        </div>
+    <div
+        id="summaryResult"
+        style="display:none"
+    >
+
+        <div class="result-top">
+
+            <div class="result-label">
+                Summary
+            </div>
+
+            <h2
+                class="result-title"
+                id="summaryTitle"
+            ></h2>
+
+        </div>
+
+        <div class="card explain-card">
+
+            <div class="card-title">
+
+                <div class="card-icon">
+                    ≈
+                </div>
+
+                TL;DR
+
+            </div>
+
+            <p
+                class="explain-text"
+                id="summaryMain"
+            ></p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <div class="card-icon">
+                    ✓
+                </div>
+
+                Key Takeaways
+
+            </div>
+
+            <ul
+                class="list"
+                id="summaryPoints"
+            ></ul>
+
+        </div>
+
+    </div>
 
 
-                        <div class="try">
-                            Summarize this
-                        </div>
+    <div
+        id="questionResult"
+        style="display:none"
+    >
+
+        <div class="result-top">
+
+            <div class="result-label">
+                Answer
+            </div>
+
+            <h2
+                class="result-title"
+                id="questionTitle"
+            ></h2>
+
+        </div>
+
+        <div class="card answer-card">
+
+            <div class="card-title">
+
+                <div class="card-icon">
+                    ?
+                </div>
+
+                Answer
+
+            </div>
+
+            <p
+                class="answer-text"
+                id="answer"
+            ></p>
+
+        </div>
+
+        <div class="result-grid">
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        ◇
+                    </div>
+
+                    Key Concepts
+
+                </div>
+
+                <div
+                    class="concepts"
+                    id="questionConcepts"
+                ></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <div class="card-icon">
+                        #
+                    </div>
+
+                    Relevant Facts
+
+                </div>
+
+                <div id="questionFacts"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
-                        <div class="try">
-                            Analyze this article
-                        </div>
+<!-- =========================
+     CHAT
+========================= -->
+
+<section
+    class="chat-container"
+    id="chatContainer"
+>
+
+    <div class="chat-header">
+
+        <div class="chat-label">
+            Insight Chat
+        </div>
+
+        <h2 class="chat-title">
+            Talk to Insight.
+        </h2>
+
+        <p class="chat-subtitle">
+            Ask questions, explore ideas and continue the conversation.
+        </p>
+
+    </div>
 
 
-                        <div class="try">
-                            What is quantum computing?
-                        </div>
+    <div class="chat-box">
 
+        <div
+            class="messages"
+            id="messages"
+        >
 
+            <div class="message ai">
+
+                <div>
+
+                    <div class="ai-name">
+                        ✦ INSIGHT
+                    </div>
+
+                    <div class="bubble">
+                        Hey. I'm Insight. Ask me anything you want
+                        to understand.
                     </div>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
 
-    </main>
 
+        <div class="chat-input-area">
 
+            <textarea
+                class="chat-input"
+                id="chatInput"
+                rows="1"
+                placeholder="Ask Insight anything..."
+            ></textarea>
 
-    <!-- FOOTER -->
+            <button
+                class="chat-send"
+                id="chatSend"
+            >
+                →
+            </button>
 
-    <footer>
+        </div>
 
-        Insight AI · Reading intelligence
-        for the modern web
+    </div>
 
-    </footer>
+</section>
 
 
+<!-- =========================
+     EXAMPLES
+========================= -->
 
-    <!-- ================================
-         JAVASCRIPT
-    ================================= -->
+<section
+    class="section"
+    id="examples"
+>
 
-    <script>
+    <div class="section-heading">
 
+        <div class="section-eyebrow">
+            SEE IT IN ACTION
+        </div>
 
-        const article =
-            document.getElementById("article");
+        <h2>
+            One reading space.
+            Many ways to understand.
+        </h2>
 
+        <p>
+            Insight is designed around the way people actually
+            interact with information.
+        </p>
 
-        const count =
-            document.getElementById("count");
+    </div>
 
 
-        const button =
-            document.getElementById("analyzeBtn");
+    <div class="sample-grid">
 
 
-        const buttonText =
-            document.getElementById("buttonText");
+        <div class="sample">
 
+            <div class="sample-number">
+                01 · ANALYZE
+            </div>
 
-        const loading =
-            document.getElementById("loading");
+            <h3>
+                See what actually matters.
+            </h3>
 
+            <p>
+                Turn long articles and research into structured
+                understanding.
+            </p>
 
-        const loadingText =
-            document.getElementById("loadingText");
+            <div class="sample-preview">
 
+                <div class="preview-label">
+                    SAMPLE OUTPUT
+                </div>
 
-        const results =
-            document.getElementById("results");
+                <div class="preview-text">
+                    Key ideas · Important points · Concepts ·
+                    Facts · Main insight
+                </div>
 
+            </div>
 
-        const error =
-            document.getElementById("error");
+        </div>
 
 
-        const modes =
-            document.querySelectorAll(".mode");
+        <div class="sample">
 
+            <div class="sample-number">
+                02 · EXPLAIN
+            </div>
 
-        let currentMode =
-            "analyze";
+            <h3>
+                Make complexity feel simple.
+            </h3>
 
+            <p>
+                Take difficult concepts and turn them into
+                explanations that actually make sense.
+            </p>
 
+            <div class="sample-preview">
 
-        /* ================================
-           MODE CONFIG
-        ================================= */
+                <div class="preview-label">
+                    SAMPLE
+                </div>
 
-        const modeConfig = {
+                <div class="preview-text">
+                    “Explain quantum computing like I'm new to it.”
+                </div>
 
+            </div>
 
-            analyze:{
+        </div>
 
-                button:"Analyze",
 
-                toolbar:"AI Analysis",
+        <div class="sample">
 
-                placeholder:
-                    "Paste your article, research paper or long-form text here...",
+            <div class="sample-number">
+                03 · SUMMARIZE
+            </div>
 
-                loading:
-                    "Insight is reading your article..."
+            <h3>
+                Get the signal, not the noise.
+            </h3>
 
-            },
+            <p>
+                Quickly understand the central message of
+                long-form information.
+            </p>
 
+            <div class="sample-preview">
 
-            explain:{
+                <div class="preview-label">
+                    SAMPLE OUTPUT
+                </div>
 
-                button:"Explain",
+                <div class="preview-text">
+                    TL;DR · Key takeaways · Core idea
+                </div>
 
-                toolbar:"AI Explanation",
+            </div>
 
-                placeholder:
-                    "What do you want Insight to explain? e.g. Explain AI",
+        </div>
 
-                loading:
-                    "Insight is building an explanation..."
 
-            },
+        <div class="sample">
 
+            <div class="sample-number">
+                04 · ASK
+            </div>
 
-            summarize:{
+            <h3>
+                Ask better questions.
+            </h3>
 
-                button:"Summarize",
+            <p>
+                When something doesn't make sense, ask Insight
+                directly.
+            </p>
 
-                toolbar:"AI Summary",
+            <div class="sample-preview">
 
-                placeholder:
-                    "Paste the content you want summarized...",
+                <div class="preview-label">
+                    SAMPLE
+                </div>
 
-                loading:
-                    "Insight is finding what matters..."
+                <div class="preview-text">
+                    “Why does this matter?”
+                </div>
 
-            },
+            </div>
 
+        </div>
 
-            question:{
 
-                button:"Ask",
+        <div class="sample">
 
-                toolbar:"AI Answer",
+            <div class="sample-number">
+                05 · CHAT
+            </div>
 
-                placeholder:
-                    "Ask something you want to understand...",
+            <h3>
+                Keep the conversation going.
+            </h3>
 
-                loading:
-                    "Insight is thinking through your question..."
+            <p>
+                Explore ideas naturally instead of starting from
+                zero every time.
+            </p>
 
-            }
+            <div class="sample-preview">
 
-        };
+                <div class="preview-label">
+                    SAMPLE
+                </div>
 
+                <div class="preview-text">
+                    “Okay, now explain that with an example.”
+                </div>
 
+            </div>
 
-        /* ================================
-           MODE SWITCH
-        ================================= */
+        </div>
 
-        modes.forEach(mode => {
 
+        <div class="sample">
 
-            mode.addEventListener(
-                "click",
-                () => {
+            <div class="sample-number">
+                06 · THE IDEA
+            </div>
 
+            <h3>
+                Information → understanding.
+            </h3>
 
-                    modes.forEach(item => {
+            <p>
+                Insight isn't about producing more information.
+                It's about making information easier to understand.
+            </p>
 
-                        item.classList.remove(
-                            "active"
-                        );
+            <div class="sample-preview">
 
-                    });
+                <div class="preview-label">
+                    INSIGHT
+                </div>
 
+                <div class="preview-text">
+                    Read less. Understand more.
+                </div>
 
-                    mode.classList.add(
-                        "active"
-                    );
+            </div>
 
+        </div>
 
-                    currentMode =
-                        mode.dataset.mode;
+    </div>
 
+</section>
 
-                    const config =
-                        modeConfig[currentMode];
 
+<!-- =========================
+     WHY INSIGHT
+========================= -->
 
-                    buttonText.textContent =
-                        config.button;
+<section
+    class="why-section"
+    id="why"
+>
 
+    <div class="section-heading">
 
-                    document.getElementById(
-                        "toolbarMode"
-                    ).textContent =
-                        config.toolbar;
+        <div class="section-eyebrow">
+            WHY INSIGHT
+        </div>
 
+        <h2>
+            Built for understanding.
+        </h2>
 
-                    article.placeholder =
-                        config.placeholder;
+        <p>
+            Because finishing something isn't the same
+            as understanding it.
+        </p>
 
+    </div>
 
-                    loadingText.textContent =
-                        config.loading;
 
+    <div class="why-grid">
 
-                    error.style.display =
-                        "none";
 
+        <div class="why-card">
 
-                    results.style.display =
-                        "none";
+            <div class="why-icon">
+                ✦
+            </div>
 
-                }
-            );
+            <h3>
+                Clarity over clutter
+            </h3>
 
+            <p>
+                Focus on the ideas, facts and concepts that
+                actually matter.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <div class="why-icon">
+                ◇
+            </div>
+
+            <h3>
+                One place to think
+            </h3>
+
+            <p>
+                Read, analyze, explain, summarize and ask
+                without constantly switching tools.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <div class="why-icon">
+                →
+            </div>
+
+            <h3>
+                Made for curiosity
+            </h3>
+
+            <p>
+                Follow questions deeper and turn information
+                into actual understanding.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section class="cta">
+
+    <h2>
+        Ready to understand more?
+    </h2>
+
+    <p>
+        Bring the next article, idea or question.
+        Insight will help you make sense of it.
+    </p>
+
+    <button
+        class="hero-btn primary"
+        onclick="document.getElementById('workspaceSection').scrollIntoView({behavior:'smooth'})"
+    >
+        Try Insight →
+    </button>
+
+</section>
+
+
+<!-- =========================
+     FOUNDER
+========================= -->
+
+<section
+    class="founder"
+    id="founder"
+>
+
+    <div class="section-heading">
+
+        <div class="section-eyebrow">
+            THE FOUNDER
+        </div>
+
+        <h2>
+            Built from an idea.
+        </h2>
+
+    </div>
+
+
+    <div class="founder-card">
+
+        <div class="founder-avatar">
+            MN
+        </div>
+
+
+        <div>
+
+            <div class="founder-label">
+                Founder · Insight AI
+            </div>
+
+            <h2>
+                Minmoy Nath
+            </h2>
+
+            <div class="founder-location">
+                Assam, India
+            </div>
+
+            <p class="founder-text">
+                Insight started with a simple idea:
+                information is everywhere, but understanding
+                takes time.
+
+                I'm building Insight to make reading, learning
+                and understanding complex information simpler —
+                turning the way we consume information into
+                something more intentional.
+            </p>
+
+
+            <a
+                class="founder-social"
+                href="https://www.instagram.com/insight.os/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Instagram · @insight.os →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-brand">
+        Insight AI
+    </div>
+
+    Reading intelligence for the modern web
+
+    <br><br>
+
+    © 2026 Insight AI
+
+</footer>
+
+
+<script>
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const article =
+    document.getElementById("article");
+
+const count =
+    document.getElementById("count");
+
+const button =
+    document.getElementById("analyzeBtn");
+
+const buttonText =
+    document.getElementById("buttonText");
+
+const loading =
+    document.getElementById("loading");
+
+const loadingText =
+    document.getElementById("loadingText");
+
+const results =
+    document.getElementById("results");
+
+const error =
+    document.getElementById("error");
+
+const chatContainer =
+    document.getElementById("chatContainer");
+
+const chatInput =
+    document.getElementById("chatInput");
+
+const chatSend =
+    document.getElementById("chatSend");
+
+const messages =
+    document.getElementById("messages");
+
+const modes =
+    document.querySelectorAll(".mode");
+
+
+let currentMode = "analyze";
+
+
+/* =========================
+   MODE CONFIG
+========================= */
+
+const modeConfig = {
+
+    analyze:{
+        button:"Analyze",
+        toolbar:"AI Analysis",
+        placeholder:
+            "Paste your article, research paper or long-form text here...",
+        loading:
+            "Insight is reading your article..."
+    },
+
+    explain:{
+        button:"Explain",
+        toolbar:"AI Explanation",
+        placeholder:
+            "What do you want Insight to explain?",
+        loading:
+            "Insight is building an explanation..."
+    },
+
+    summarize:{
+        button:"Summarize",
+        toolbar:"AI Summary",
+        placeholder:
+            "Paste the content you want summarized...",
+        loading:
+            "Insight is finding what matters..."
+    },
+
+    question:{
+        button:"Ask",
+        toolbar:"AI Answer",
+        placeholder:
+            "Ask something you want to understand...",
+        loading:
+            "Insight is thinking through your question..."
+    },
+
+    chat:{
+        button:"Chat",
+        toolbar:"Insight Chat",
+        placeholder:
+            "Ask Insight anything...",
+        loading:
+            "Insight is thinking..."
+    }
+
+};
+
+
+/* =========================
+   MODE SWITCHING
+========================= */
+
+modes.forEach(mode => {
+
+    mode.addEventListener("click", () => {
+
+        modes.forEach(item => {
+            item.classList.remove("active");
         });
 
+        mode.classList.add("active");
+
+        currentMode =
+            mode.dataset.mode;
+
+        const config =
+            modeConfig[currentMode];
+
+        error.style.display = "none";
+
+        results.style.display = "none";
+
+        loading.style.display = "none";
 
 
-        /* ================================
-           CHARACTER COUNTER
-        ================================= */
+        if(currentMode === "chat"){
 
-        article.addEventListener(
-            "input",
-            () => {
+            document.getElementById("normalEditor")
+                .style.display = "none";
 
-                count.textContent =
-                    article.value.length
-                        .toLocaleString();
+            chatContainer.style.display =
+                "block";
 
-            }
-        );
+            document.getElementById("toolbarMode")
+                .textContent = "Insight Chat";
 
+            document.getElementById("toolbarTitle")
+                .textContent = "New conversation";
 
+            setTimeout(() => {
+                chatContainer.scrollIntoView({
+                    behavior:"smooth",
+                    block:"start"
+                });
+            },100);
 
-        /* ================================
-           BUTTON
-        ================================= */
+        }else{
 
-        button.addEventListener(
-            "click",
-            runInsight
-        );
+            document.getElementById("normalEditor")
+                .style.display = "block";
 
-
-
-        /* ================================
-           RUN INSIGHT
-        ================================= */
-
-        async function runInsight(){
-
-
-            const text =
-                article.value.trim();
-
-
-            error.style.display =
+            chatContainer.style.display =
                 "none";
-
-
-            if(!text){
-
-
-                error.textContent =
-
-                    currentMode === "analyze" ||
-                    currentMode === "summarize"
-
-                        ? "Add some content first."
-
-                        : "Ask Insight something first.";
-
-
-                error.style.display =
-                    "block";
-
-
-                article.focus();
-
-
-                return;
-
-            }
-
-
-
-            button.disabled =
-                true;
-
 
             buttonText.textContent =
-                "Working...";
+                config.button;
+
+            document.getElementById("toolbarMode")
+                .textContent =
+                config.toolbar;
+
+            article.placeholder =
+                config.placeholder;
+
+            loadingText.textContent =
+                config.loading;
+
+            document.getElementById("toolbarTitle")
+                .textContent =
+                "New reading";
+
+        }
+
+    });
+
+});
 
 
-            loading.style.display =
-                "block";
+/* =========================
+   CHARACTER COUNTER
+========================= */
+
+article.addEventListener("input", () => {
+
+    count.textContent =
+        article.value.length.toLocaleString();
+
+});
 
 
-            results.style.display =
-                "none";
+/* =========================
+   MAIN BUTTON
+========================= */
+
+button.addEventListener(
+    "click",
+    runInsight
+);
 
 
+/* =========================
+   RUN INSIGHT
+========================= */
 
-            try{
+async function runInsight(){
 
+    const text =
+        article.value.trim();
 
-                const response =
-                    await fetch(
-                        "/api/analyze",
-                        {
-
-                            method:"POST",
-
-                            headers:{
-                                "Content-Type":
-                                    "application/json"
-                            },
-
-                            body:
-                                JSON.stringify({
-
-                                    text:text,
-
-                                    mode:
-                                        currentMode
-
-                                })
-
-                        }
-                    );
+    error.style.display = "none";
 
 
+    if(!text){
 
-                const data =
-                    await response.json();
+        error.textContent =
+            currentMode === "analyze" ||
+            currentMode === "summarize"
+
+            ? "Add some content first."
+
+            : "Ask Insight something first.";
+
+        error.style.display =
+            "block";
+
+        article.focus();
+
+        return;
+    }
 
 
+    button.disabled = true;
 
-                if(!response.ok){
+    buttonText.textContent =
+        "Working...";
+
+    loading.style.display =
+        "block";
+
+    results.style.display =
+        "none";
 
 
-                    throw new Error(
+    try{
 
-                        data.details ||
+        /*
+         * Existing Insight API
+         */
 
-                        data.error ||
+        const response =
+            await fetch(
+                "/api/analyze",
+                {
+                    method:"POST",
 
-                        "Insight request failed."
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
 
-                    );
-
+                    body:JSON.stringify({
+                        text:text
+                    })
                 }
+            );
 
 
-
-                render(data);
-
-
-            }catch(err){
+        const data =
+            await response.json();
 
 
-                error.textContent =
-                    err.message ||
-                    "Something went wrong.";
+        if(!response.ok){
 
-
-                error.style.display =
-                    "block";
-
-
-            }finally{
-
-
-                button.disabled =
-                    false;
-
-
-                buttonText.textContent =
-                    modeConfig[
-                        currentMode
-                    ].button;
-
-
-                loading.style.display =
-                    "none";
-
-            }
+            throw new Error(
+                data.details ||
+                data.error ||
+                "Insight request failed."
+            );
 
         }
 
 
-
-        /* ================================
-           HIDE RESULTS
-        ================================= */
-
-        function hideAllResults(){
+        render(data);
 
 
-            document.getElementById(
-                "analyzeResult"
-            ).style.display =
-                "none";
+    }catch(err){
+
+        error.textContent =
+            err.message ||
+            "Something went wrong.";
+
+        error.style.display =
+            "block";
+
+    }finally{
+
+        button.disabled =
+            false;
+
+        buttonText.textContent =
+            modeConfig[currentMode].button;
+
+        loading.style.display =
+            "none";
+
+    }
+
+}
 
 
-            document.getElementById(
-                "explainResult"
-            ).style.display =
-                "none";
+/* =========================
+   RESULT HELPERS
+========================= */
+
+function hideAllResults(){
+
+    document.getElementById(
+        "analyzeResult"
+    ).style.display = "none";
+
+    document.getElementById(
+        "explainResult"
+    ).style.display = "none";
+
+    document.getElementById(
+        "summaryResult"
+    ).style.display = "none";
+
+    document.getElementById(
+        "questionResult"
+    ).style.display = "none";
+
+}
 
 
-            document.getElementById(
-                "summaryResult"
-            ).style.display =
-                "none";
+function showResult(id){
+
+    hideAllResults();
+
+    document.getElementById(id)
+        .style.display = "block";
+
+}
 
 
-            document.getElementById(
-                "questionResult"
-            ).style.display =
-                "none";
+function fillList(
+    elementId,
+    items
+){
+
+    const element =
+        document.getElementById(elementId);
+
+    element.innerHTML = "";
+
+    (items || []).forEach(item => {
+
+        const li =
+            document.createElement("li");
+
+        li.textContent =
+            item;
+
+        element.appendChild(li);
+
+    });
+
+}
 
 
-            document.getElementById(
-                "unsupportedResult"
-            ).style.display =
-                "none";
+function fillConcepts(
+    elementId,
+    items
+){
+
+    const element =
+        document.getElementById(elementId);
+
+    element.innerHTML = "";
+
+    (items || []).forEach(item => {
+
+        const tag =
+            document.createElement("div");
+
+        tag.className =
+            "concept";
+
+        tag.textContent =
+            item;
+
+        element.appendChild(tag);
+
+    });
+
+}
+
+
+function fillFacts(
+    elementId,
+    items
+){
+
+    const element =
+        document.getElementById(elementId);
+
+    element.innerHTML = "";
+
+    (items || []).forEach(item => {
+
+        const fact =
+            document.createElement("div");
+
+        fact.className =
+            "fact";
+
+
+        const value =
+            document.createElement("div");
+
+        value.className =
+            "fact-value";
+
+        value.textContent =
+            item.value || "";
+
+
+        const context =
+            document.createElement("div");
+
+        context.className =
+            "fact-context";
+
+        context.textContent =
+            item.context || "";
+
+
+        fact.appendChild(value);
+
+        fact.appendChild(context);
+
+        element.appendChild(fact);
+
+    });
+
+}
+
+
+/* =========================
+   RENDER
+========================= */
+
+function render(data){
+
+    results.style.display =
+        "block";
+
+
+    const type =
+        data.type ||
+        currentMode;
+
+
+    if(type === "analyze"){
+
+        showResult(
+            "analyzeResult"
+        );
+
+        document.getElementById(
+            "title"
+        ).textContent =
+            data.title ||
+            "Untitled";
+
+
+        document.getElementById(
+            "summary"
+        ).textContent =
+            data.summary ||
+            "";
+
+
+        fillList(
+            "points",
+            data.important_points
+        );
+
+
+        fillConcepts(
+            "concepts",
+            data.key_concepts
+        );
+
+
+        fillFacts(
+            "facts",
+            data.facts
+        );
+
+
+        document.getElementById(
+            "insight"
+        ).textContent =
+            data.main_insight ||
+            "";
+
+    }
+
+
+    else if(type === "explain"){
+
+        showResult(
+            "explainResult"
+        );
+
+        document.getElementById(
+            "explainTitle"
+        ).textContent =
+            data.title ||
+            "Explanation";
+
+
+        document.getElementById(
+            "explanation"
+        ).textContent =
+            data.summary ||
+            data.main_insight ||
+            "";
+
+
+        fillList(
+            "explainPoints",
+            data.important_points
+        );
+
+
+        document.getElementById(
+            "simpleExplanation"
+        ).textContent =
+            data.main_insight ||
+            data.summary ||
+            "";
+
+    }
+
+
+    else if(type === "summarize"){
+
+        showResult(
+            "summaryResult"
+        );
+
+        document.getElementById(
+            "summaryTitle"
+        ).textContent =
+            data.title ||
+            "Summary";
+
+
+        document.getElementById(
+            "summaryMain"
+        ).textContent =
+            data.summary ||
+            "";
+
+
+        fillList(
+            "summaryPoints",
+            data.important_points
+        );
+
+    }
+
+
+    else if(type === "question"){
+
+        showResult(
+            "questionResult"
+        );
+
+        document.getElementById(
+            "questionTitle"
+        ).textContent =
+            data.title ||
+            "Answer";
+
+
+        document.getElementById(
+            "answer"
+        ).textContent =
+            data.summary ||
+            data.main_insight ||
+            "";
+
+
+        fillConcepts(
+            "questionConcepts",
+            data.key_concepts
+        );
+
+
+        fillFacts(
+            "questionFacts",
+            data.facts
+        );
+
+    }
+
+
+    else{
+
+        showResult(
+            "analyzeResult"
+        );
+
+        document.getElementById(
+            "title"
+        ).textContent =
+            data.title ||
+            "Insight";
+
+
+        document.getElementById(
+            "summary"
+        ).textContent =
+            data.summary ||
+            "";
+
+
+        fillList(
+            "points",
+            data.important_points
+        );
+
+
+        fillConcepts(
+            "concepts",
+            data.key_concepts
+        );
+
+
+        fillFacts(
+            "facts",
+            data.facts
+        );
+
+
+        document.getElementById(
+            "insight"
+        ).textContent =
+            data.main_insight ||
+            "";
+
+    }
+
+
+    setTimeout(() => {
+
+        results.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    },100);
+
+}
+
+
+/* =========================
+   CHAT
+========================= */
+
+function addMessage(
+    type,
+    text
+){
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        "message " + type;
+
+
+    const wrapper =
+        document.createElement("div");
+
+
+    if(type === "ai"){
+
+        const name =
+            document.createElement("div");
+
+        name.className =
+            "ai-name";
+
+        name.textContent =
+            "✦ INSIGHT";
+
+        wrapper.appendChild(name);
+
+    }
+
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        "bubble";
+
+    bubble.textContent =
+        text;
+
+
+    wrapper.appendChild(bubble);
+
+    message.appendChild(wrapper);
+
+    messages.appendChild(message);
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+}
+
+
+async function sendChat(){
+
+    const text =
+        chatInput.value.trim();
+
+
+    if(!text)
+        return;
+
+
+    addMessage(
+        "user",
+        text
+    );
+
+
+    chatInput.value = "";
+
+
+    /*
+     * Frontend-ready chat endpoint.
+     *
+     * When /api/chat exists,
+     * this automatically connects.
+     */
+
+
+    try{
+
+        const response =
+            await fetch(
+                "/api/chat",
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:JSON.stringify({
+                        message:text
+                    })
+                }
+            );
+
+
+        if(!response.ok){
+
+            throw new Error(
+                "Chat endpoint unavailable"
+            );
 
         }
 
 
-
-        /* ================================
-           SHOW RESULT
-        ================================= */
-
-        function showResult(id){
+        const data =
+            await response.json();
 
 
-            hideAllResults();
+        addMessage(
+            "ai",
+            data.reply ||
+            data.response ||
+            "I couldn't generate a response."
+        );
 
 
-            document.getElementById(
-                id
-            ).style.display =
-                "block";
+    }catch(error){
 
-        }
+        addMessage(
+            "ai",
+            "Chat is ready, but the conversational AI endpoint isn't connected yet. Your existing Analyze, Explain, Summarize and Ask features are still available."
+        );
+
+    }
+
+}
 
 
+chatSend.addEventListener(
+    "click",
+    sendChat
+);
 
-        /* ================================
-           LIST HELPER
-        ================================= */
 
-        function fillList(
-            elementId,
-            items
+chatInput.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Enter" &&
+            !event.shiftKey
         ){
 
+            event.preventDefault();
 
-            const element =
-                document.getElementById(
-                    elementId
-                );
-
-
-            element.innerHTML =
-                "";
-
-
-            (items || []).forEach(
-                item => {
-
-
-                    const li =
-                        document.createElement(
-                            "li"
-                        );
-
-
-                    li.textContent =
-                        item;
-
-
-                    element.appendChild(
-                        li
-                    );
-
-                }
-            );
+            sendChat();
 
         }
 
+    }
+);
 
-
-        /* ================================
-           CONCEPT HELPER
-        ================================= */
-
-        function fillConcepts(
-            elementId,
-            items
-        ){
-
-
-            const element =
-                document.getElementById(
-                    elementId
-                );
-
-
-            element.innerHTML =
-                "";
-
-
-            (items || []).forEach(
-                item => {
-
-
-                    const tag =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    tag.className =
-                        "concept";
-
-
-                    tag.textContent =
-                        item;
-
-
-                    element.appendChild(
-                        tag
-                    );
-
-                }
-            );
-
-        }
-
-
-
-        /* ================================
-           FACT HELPER
-        ================================= */
-
-        function fillFacts(
-            elementId,
-            items
-        ){
-
-
-            const element =
-                document.getElementById(
-                    elementId
-                );
-
-
-            element.innerHTML =
-                "";
-
-
-            (items || []).forEach(
-                item => {
-
-
-                    const fact =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    fact.className =
-                        "fact";
-
-
-                    const value =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    value.className =
-                        "fact-value";
-
-
-                    value.textContent =
-                        item.value || "";
-
-
-                    const context =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    context.className =
-                        "fact-context";
-
-
-                    context.textContent =
-                        item.context || "";
-
-
-                    fact.appendChild(
-                        value
-                    );
-
-
-                    fact.appendChild(
-                        context
-                    );
-
-
-                    element.appendChild(
-                        fact
-                    );
-
-                }
-            );
-
-        }
-
-
-
-        /* ================================
-           RENDER
-        ================================= */
-
-        function render(data){
-
-
-            results.style.display =
-                "block";
-
-
-            const type =
-                data.type ||
-                currentMode;
-
-
-
-            /* ANALYZE */
-
-            if(type === "analyze"){
-
-
-                showResult(
-                    "analyzeResult"
-                );
-
-
-                document.getElementById(
-                    "title"
-                ).textContent =
-                    data.title ||
-                    "Untitled";
-
-
-                document.getElementById(
-                    "summary"
-                ).textContent =
-                    data.summary ||
-                    "";
-
-
-                fillList(
-                    "points",
-                    data.important_points
-                );
-
-
-                fillConcepts(
-                    "concepts",
-                    data.key_concepts
-                );
-
-
-                fillFacts(
-                    "facts",
-                    data.facts
-                );
-
-
-                document.getElementById(
-                    "insight"
-                ).textContent =
-                    data.main_insight ||
-                    "";
-
-            }
-
-
-
-            /* EXPLAIN */
-
-            else if(type === "explain"){
-
-
-                showResult(
-                    "explainResult"
-                );
-
-
-                document.getElementById(
-                    "explainTitle"
-                ).textContent =
-                    data.title ||
-                    "Explanation";
-
-
-                document.getElementById(
-                    "explanation"
-                ).textContent =
-                    data.summary ||
-                    data.main_insight ||
-                    "";
-
-
-                fillList(
-                    "explainPoints",
-                    data.important_points
-                );
-
-
-                document.getElementById(
-                    "simpleExplanation"
-                ).textContent =
-
-                    data.main_insight ||
-
-                    data.summary ||
-
-                    "";
-
-            }
-
-
-
-            /* SUMMARIZE */
-
-            else if(type === "summarize"){
-
-
-                showResult(
-                    "summaryResult"
-                );
-
-
-                document.getElementById(
-                    "summaryTitle"
-                ).textContent =
-                    data.title ||
-                    "Summary";
-
-
-                document.getElementById(
-                    "summaryMain"
-                ).textContent =
-                    data.summary ||
-                    "";
-
-
-                fillList(
-                    "summaryPoints",
-                    data.important_points
-                );
-
-            }
-
-
-
-            /* QUESTION */
-
-            else if(type === "question"){
-
-
-                showResult(
-                    "questionResult"
-                );
-
-
-                document.getElementById(
-                    "questionTitle"
-                ).textContent =
-                    data.title ||
-                    "Answer";
-
-
-                document.getElementById(
-                    "answer"
-                ).textContent =
-
-                    data.summary ||
-
-                    data.main_insight ||
-
-                    "";
-
-
-                fillConcepts(
-                    "questionConcepts",
-                    data.key_concepts
-                );
-
-
-                fillFacts(
-                    "questionFacts",
-                    data.facts
-                );
-
-            }
-
-
-
-            /* UNSUPPORTED */
-
-            else if(type === "unsupported"){
-
-
-                showResult(
-                    "unsupportedResult"
-                );
-
-            }
-
-
-
-            /* FALLBACK */
-
-            else{
-
-
-                showResult(
-                    "analyzeResult"
-                );
-
-
-                document.getElementById(
-                    "title"
-                ).textContent =
-                    data.title ||
-                    "Insight";
-
-
-                document.getElementById(
-                    "summary"
-                ).textContent =
-                    data.summary ||
-                    "";
-
-
-                fillList(
-                    "points",
-                    data.important_points
-                );
-
-
-                fillConcepts(
-                    "concepts",
-                    data.key_concepts
-                );
-
-
-                fillFacts(
-                    "facts",
-                    data.facts
-                );
-
-
-                document.getElementById(
-                    "insight"
-                ).textContent =
-                    data.main_insight ||
-                    "";
-
-            }
-
-
-
-            /* SCROLL TO RESULT */
-
-            setTimeout(
-                () => {
-
-
-                    results.scrollIntoView({
-
-                        behavior:"smooth",
-
-                        block:"start"
-
-                    });
-
-
-                },
-                100
-            );
-
-        }
-
-
-
-        /* ================================
-           TRY EXAMPLES
-        ================================= */
-
-        document
-            .querySelectorAll(".try")
-            .forEach(
-                item => {
-
-
-                    item.addEventListener(
-                        "click",
-                        () => {
-
-
-                            const value =
-                                item.textContent.trim();
-
-
-
-                            if(
-                                value ===
-                                "Explain AI"
-                            ){
-
-                                currentMode =
-                                    "explain";
-
-                            }
-
-                            else if(
-                                value ===
-                                "Summarize this"
-                            ){
-
-                                currentMode =
-                                    "summarize";
-
-                            }
-
-                            else if(
-                                value ===
-                                "Analyze this article"
-                            ){
-
-                                currentMode =
-                                    "analyze";
-
-                            }
-
-                            else{
-
-                                currentMode =
-                                    "question";
-
-                            }
-
-
-
-                            modes.forEach(
-                                mode => {
-
-
-                                    mode.classList.toggle(
-
-                                        "active",
-
-                                        mode.dataset.mode ===
-                                        currentMode
-
-                                    );
-
-                                }
-                            );
-
-
-
-                            const config =
-                                modeConfig[
-                                    currentMode
-                                ];
-
-
-
-                            buttonText.textContent =
-                                config.button;
-
-
-                            document.getElementById(
-                                "toolbarMode"
-                            ).textContent =
-                                config.toolbar;
-
-
-                            article.placeholder =
-                                config.placeholder;
-
-
-                            loadingText.textContent =
-                                config.loading;
-
-
-                            article.focus();
-
-                        }
-                    );
-
-                }
-            );
-
-    </script>
+</script>
 
 </body>
 </html>
